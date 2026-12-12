@@ -1,0 +1,3 @@
+# CLI deploys run from the repo root (Root Directory is newsite). Upload only the app.
+/*
+!/newsite

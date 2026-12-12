@@ -1,0 +1,5 @@
+# Vercel project link and pulled env files (contain tokens)
+.vercel
+.env*
+
+.DS_Store

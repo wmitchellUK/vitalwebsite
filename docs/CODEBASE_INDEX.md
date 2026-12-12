@@ -105,3 +105,5 @@ Per-post generated OG images (MDX content uses frontmatter image or the default 
 **Session 7, part 4 (Dec 12):** `social-cards.spec.md`. OG cards prerendered (sync logo read in `lib/og.tsx`, `generateStaticParams` on city routes); League Spartan 700 `.woff` + OFL in `newsite/lib/fonts/`. Build: 199 static pages.
 
 **Session 7, part 5 (Dec 12):** Vercel project `vital-energy-solar` (account `vital-3229`), root `newsite/`, CLI deploys only, always `--environment preview`. `check-links.ts` `DEFERRED` list so the Vercel (CI) build passes.
+
+**Session 7, part 6 (Dec 12):** GitHub connected to Vercel (push to `main` = production deploy). Root Directory `newsite`. `next.config.ts` `headers()`: `X-Robots-Tag: noindex` unless host is the real domain (built from `business.url`). Root `.gitignore` and `.vercelignore` added; CLI deploys from repo root.

@@ -38,9 +38,12 @@
 **Done (session 7, part 4):** `docs/features/social-cards.spec.md`. All 49 share cards are now prerendered at build (were rendered per request): the async logo read blocked prerendering under Cache Components, and the city routes lacked `generateStaticParams`. Card text is League Spartan Bold (`newsite/lib/fonts/`, OFL). Build: 199 static pages.
 
 **Done (session 7, part 5): Vercel set up, first preview deployed.**
-- Account `vital-3229` (Hobby plan; production on the real domain needs Pro, since Hobby is non-commercial). Project `vital-energy-solar`, root `newsite/` (deploy from inside `newsite/`; `.vercel/` and `.env.local` there are gitignored). Not connected to GitHub: deploys are CLI only.
+- Account `vital-3229` (Hobby plan; production on the real domain needs Pro, since Hobby is non-commercial). Project `vital-energy-solar`, Root Directory `newsite`, files outside it excluded from the build.
+- GitHub repo connected by the owner: every push to `main` deploys to PRODUCTION (`*.vercel.app`, public, no custom domain yet); other branches deploy previews. Push = deploy.
+- CLI deploys run from the REPO ROOT (`.vercel/` linked there; root `.gitignore` covers `.vercel` and `.env*`; `.vercelignore` uploads only `newsite/`).
+- `next.config.ts` sends `X-Robots-Tag: noindex` on every host except vitalenergysolar.com / www, so `*.vercel.app` copies are never indexed. Lighthouse SEO on a `*.vercel.app` URL will therefore flag "page is blocked from indexing"; ignore that one audit there.
 - Preview: https://vital-energy-solar-q4oru2080-vital-3229.vercel.app. Protected by Vercel Authentication (302 to login for the public). Smoke test with `vercel curl <path> --deployment <url>`: home, city x service, `/blog`, `/about-us`, `/llms.txt`, `/robots.txt`, `/opengraph-image` 200; unknown path 404; legacy URL 308.
-- ALWAYS deploy with `vercel deploy --environment preview` until cutover. On a new project the first plain `vercel deploy` went to production (it failed at build, so no production alias exists).
+- For CLI deploys, ALWAYS use `vercel deploy --environment preview` until cutover. On a new project the first plain `vercel deploy` went to production (it failed at build, so no production alias exists).
 - The first build failed because Vercel sets `CI` and `check:links` exits 1 in CI. Links to the 4 deferred place pages are now in a `DEFERRED` list in `scripts/check-links.ts` (warn only). Empty that list before cutover.
 - Rich Results Test, Facebook/LinkedIn debuggers and a Lighthouse re-run cannot reach a protected preview. They need a protection bypass link or protection turned off (owner's call).
 - CLI: Vercel CLI 69.1.0 installed with npm (`/opt/homebrew/bin/vercel`); the stuck Homebrew copy (59.11.7) was removed. Vercel MCP server added to Claude Code user config; needs `/mcp` sign-in. Owner should enable 2FA on the Vercel account.
@@ -61,7 +64,7 @@
 - Optional: an original square logo file, to replace the generated `public/logo-square.png`.
 - Check that the Termageddon subscription will stay active for the new site.
 
-Push status: `main` was pushed to `origin/main` on Dec 12 (up to `527bbca`). The Vercel/check-links commit after it is not pushed.
+Push status: `main` was pushed to `origin/main` on Dec 12 (up to the session 7 Vercel commits; each push now deploys).
 
 ---
 
