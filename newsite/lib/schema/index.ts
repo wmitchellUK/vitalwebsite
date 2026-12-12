@@ -1,6 +1,7 @@
 import { business as b } from "@/data/business";
 import type { City } from "@/data/cities";
 import type { Service } from "@/data/services";
+import type { ContentMeta } from "@/lib/content";
 
 export const orgId = `${b.url}/#organization`;
 export const abs = (path: string) => `${b.url}${path}`;
@@ -68,5 +69,40 @@ export function breadcrumbSchema(items: { name: string; path: string }[]) {
       name: it.name,
       item: abs(it.path),
     })),
+  };
+}
+
+
+const absUrl = (u: string) => (/^https?:/.test(u) ? u : abs(u));
+
+export function blogPostingSchema(post: ContentMeta, image: string) {
+  const url = abs(`/${post.slug}`);
+  return {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    headline: post.title.slice(0, 110),
+    description: post.description,
+    image: absUrl(image),
+    ...(post.date && { datePublished: post.date, dateModified: post.updated ?? post.date }),
+    author: post.author ? { "@type": "Person", name: post.author } : { "@id": orgId },
+    publisher: { "@id": orgId, "@type": "Organization", name: b.name, logo: { "@type": "ImageObject", url: b.logo } },
+    mainEntityOfPage: url,
+    url,
+    wordCount: post.wordCount,
+  };
+}
+
+const PAGE_TYPES: Record<string, string> = { "about-us": "AboutPage", "contact-vital": "ContactPage" };
+
+export function webPageSchema(page: ContentMeta) {
+  return {
+    "@context": "https://schema.org",
+    "@type": PAGE_TYPES[page.slug] ?? "WebPage",
+    name: page.title,
+    description: page.description,
+    url: abs(`/${page.slug}`),
+    isPartOf: { "@type": "WebSite", name: b.name, url: b.url },
+    publisher: { "@id": orgId },
+    ...(page.updated && { dateModified: page.updated }),
   };
 }

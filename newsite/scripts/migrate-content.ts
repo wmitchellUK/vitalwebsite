@@ -96,7 +96,23 @@ const copyImage = (p: string, src: string, outDir: string): string => {
   return `/${outDir}/${name}`;
 };
 
+// WordPress shortlinks (`?p=ID`) were mirrored as `index.html?p=ID.html`. Map ID -> pretty path via og:url.
+const shortlinks = new Map<string, string>();
+for (const f of readdirSync(MIRROR)) {
+  const m = f.match(/^index\.html\?p=(\d+)\.html$/);
+  if (!m) continue;
+  const og = cheerio.load(readFileSync(join(MIRROR, f), "utf8"))('meta[property="og:url"]').attr("content");
+  if (og) shortlinks.set(m[1], stripHost(og).replace(/^\/|\/$/g, ""));
+}
+
 const rewriteLink = (p: string, href: string): string => {
+  const sl = href.match(/index\.html(?:%3F|\?)p=(\d+)\.html(#.*)?$/);
+  if (sl) {
+    const target = shortlinks.get(sl[1]);
+    if (!target) { warn(p, `shortlink has no mirror page: ${href}`); return href; }
+    href = `/${target}${sl[2] ?? ""}`;
+  }
+  if (/^(\.\.?\/)*index\.html(#.*)?$/.test(href)) return "/" + (href.match(/#.*$/)?.[0] ?? "");
   const h = stripHost(href);
   if (!h.startsWith("/") || h.startsWith("//")) return href;
   const [pathPart, tail = ""] = h.split(/([?#].*)/);

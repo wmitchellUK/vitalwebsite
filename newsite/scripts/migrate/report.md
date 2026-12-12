@@ -44,12 +44,16 @@ Mode: write
 ### commercial-battery-storage
 - image not in mirror: https://vitalenergysolar.com/wp-content/uploads/2025/02/Commercial-Batt-1024x1024.png
 ### commercial-solar-installations
+- internal link has no new route yet: /anderson-valley
+- internal link has no new route yet: /small-vine
 - image not in mirror: https://vitalenergysolar.com/wp-content/uploads/2025/02/Vital-Commercial-Solar-1024x1024.png
 ### community-outreach
 - image not in mirror: https://vitalenergysolar.com/wp-content/uploads/2025/02/Vital-Community-1024x1024.png
 ### contact-vital
 - image not in mirror: https://vitalenergysolar.com/wp-content/uploads/2025/02/Vital-Contact-1024x1024.png
 ### incentives-rebates
+- internal link has no new route yet: /anderson-valley
+- internal link has no new route yet: /small-vine
 - image not in mirror: https://vitalenergysolar.com/wp-content/uploads/2025/02/Vital-Incentives-1024x1024.png
 ### knowledge-center
 - image not in mirror: https://vitalenergysolar.com/wp-content/uploads/2025/02/Vital-KC-1024x1024.png
