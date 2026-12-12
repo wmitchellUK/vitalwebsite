@@ -24,7 +24,8 @@
   },
   {
     "path": "battery-backup-in-kenwood-how-to-keep-your-home-powered-through-psps-season",
-    "type": "blog"
+    "type": "blog",
+    "edited": true
   },
   {
     "path": "battery-backup-in-kenwood-how-to-keep-your-home-powered-through-psps-season/feed",
@@ -33,7 +34,8 @@
   },
   {
     "path": "battery-for-a-solar-panel-in-kenwood-what-every-homeowner-needs-to-know-before-installing-in-2026",
-    "type": "blog"
+    "type": "blog",
+    "edited": true
   },
   {
     "path": "battery-for-a-solar-panel-in-kenwood-what-every-homeowner-needs-to-know-before-installing-in-2026/feed",
@@ -60,7 +62,8 @@
   },
   {
     "path": "careers",
-    "type": "page"
+    "type": "page",
+    "edited": true
   },
   {
     "path": "category/blog",
@@ -188,15 +191,18 @@
   },
   {
     "path": "commercial-battery-storage",
-    "type": "page"
+    "type": "page",
+    "edited": true
   },
   {
     "path": "commercial-generators",
-    "type": "page"
+    "type": "page",
+    "edited": true
   },
   {
     "path": "commercial-solar-installations",
-    "type": "page"
+    "type": "page",
+    "edited": true
   },
   {
     "path": "community-outreach",
@@ -204,7 +210,8 @@
   },
   {
     "path": "contact-vital",
-    "type": "page"
+    "type": "page",
+    "edited": true
   },
   {
     "path": "court-agrees-to-hear-lawsuit-against-nem3-rooftop-solar-decision",
@@ -226,7 +233,8 @@
   },
   {
     "path": "electric-generator-in-napa-ca-a-homeowners-guide-to-choosing-the-right-backup-solution",
-    "type": "blog"
+    "type": "blog",
+    "edited": true
   },
   {
     "path": "electric-generator-in-napa-ca-a-homeowners-guide-to-choosing-the-right-backup-solution/feed",
@@ -244,7 +252,8 @@
   },
   {
     "path": "enphase-energy-inc-innovation-timeline",
-    "type": "blog"
+    "type": "blog",
+    "edited": true
   },
   {
     "path": "enphase-energy-inc-innovation-timeline/feed",
@@ -253,7 +262,8 @@
   },
   {
     "path": "export-your-utility-history-with-pges-green-button-data",
-    "type": "blog"
+    "type": "blog",
+    "edited": true
   },
   {
     "path": "export-your-utility-history-with-pges-green-button-data/feed",
@@ -277,7 +287,8 @@
   },
   {
     "path": "home-battery-backup-in-calistoga-why-every-home-still-needs-its-own-system-after-the-resiliency-center",
-    "type": "blog"
+    "type": "blog",
+    "edited": true
   },
   {
     "path": "home-battery-backup-in-calistoga-why-every-home-still-needs-its-own-system-after-the-resiliency-center/feed",
@@ -295,7 +306,8 @@
   },
   {
     "path": "how-battery-storage-in-san-rafael-ca-helps-homeowners-beat-time-of-use-rates-and-high-pge-bills",
-    "type": "blog"
+    "type": "blog",
+    "edited": true
   },
   {
     "path": "how-battery-storage-in-san-rafael-ca-helps-homeowners-beat-time-of-use-rates-and-high-pge-bills/feed",
@@ -304,7 +316,8 @@
   },
   {
     "path": "how-do-you-choose-the-right-home-generator-in-san-rafael",
-    "type": "blog"
+    "type": "blog",
+    "edited": true
   },
   {
     "path": "how-do-you-choose-the-right-home-generator-in-san-rafael/feed",
@@ -313,7 +326,8 @@
   },
   {
     "path": "how-do-you-choose-the-right-solar-battery-in-kenwood",
-    "type": "blog"
+    "type": "blog",
+    "edited": true
   },
   {
     "path": "how-do-you-choose-the-right-solar-battery-in-kenwood/feed",
@@ -340,7 +354,8 @@
   },
   {
     "path": "how-to-change-the-oil-and-oil-filter-on-a-generac-home-standby-generator",
-    "type": "blog"
+    "type": "blog",
+    "edited": true
   },
   {
     "path": "how-to-change-the-oil-and-oil-filter-on-a-generac-home-standby-generator/feed",
@@ -349,7 +364,8 @@
   },
   {
     "path": "how-to-go-solar-in-napa-ca-the-complete-step-by-step-guide-for-2026",
-    "type": "blog"
+    "type": "blog",
+    "edited": true
   },
   {
     "path": "how-to-go-solar-in-napa-ca-the-complete-step-by-step-guide-for-2026/feed",
@@ -358,7 +374,8 @@
   },
   {
     "path": "how-to-go-solar-in-novato-ca-the-step-by-step-process-every-marin-county-homeowner-should-know",
-    "type": "blog"
+    "type": "blog",
+    "edited": true
   },
   {
     "path": "how-to-go-solar-in-novato-ca-the-step-by-step-process-every-marin-county-homeowner-should-know/feed",
@@ -367,7 +384,8 @@
   },
   {
     "path": "how-to-reconnect-your-wi-fi-to-your-enphase-system",
-    "type": "blog"
+    "type": "blog",
+    "edited": true
   },
   {
     "path": "how-to-reconnect-your-wi-fi-to-your-enphase-system/feed",
@@ -376,7 +394,8 @@
   },
   {
     "path": "how-to-transfer-ownership-of-your-enphase-solar-system",
-    "type": "blog"
+    "type": "blog",
+    "edited": true
   },
   {
     "path": "how-to-transfer-ownership-of-your-enphase-solar-system/feed",
@@ -398,7 +417,8 @@
   },
   {
     "path": "introducing-the-new-franklin-apower2-new-battery-we-want-to-say-vital-is-now-installing",
-    "type": "blog"
+    "type": "blog",
+    "edited": true
   },
   {
     "path": "introducing-the-new-franklin-apower2-new-battery-we-want-to-say-vital-is-now-installing/feed",
@@ -420,11 +440,13 @@
   },
   {
     "path": "micro-grids",
-    "type": "page"
+    "type": "page",
+    "edited": true
   },
   {
     "path": "pre-oil-change-checks-for-generac-generators",
-    "type": "blog"
+    "type": "blog",
+    "edited": true
   },
   {
     "path": "pre-oil-change-checks-for-generac-generators/feed",
@@ -445,15 +467,18 @@
   },
   {
     "path": "residential-battery-storage",
-    "type": "page"
+    "type": "page",
+    "edited": true
   },
   {
     "path": "residential-generators",
-    "type": "page"
+    "type": "page",
+    "edited": true
   },
   {
     "path": "residential-solar-installations",
-    "type": "page"
+    "type": "page",
+    "edited": true
   },
   {
     "path": "santa-rosa-ca",
@@ -477,7 +502,8 @@
   },
   {
     "path": "santa-rosa-solar-power-a-homeowners-10-step-guide-to-going-solar",
-    "type": "blog"
+    "type": "blog",
+    "edited": true
   },
   {
     "path": "santa-rosa-solar-power-a-homeowners-10-step-guide-to-going-solar/feed",
@@ -486,7 +512,8 @@
   },
   {
     "path": "should-you-go-solar-in-santa-rosa-ca-in-2026-heres-why-the-timing-still-makes-sense",
-    "type": "blog"
+    "type": "blog",
+    "edited": true
   },
   {
     "path": "should-you-go-solar-in-santa-rosa-ca-in-2026-heres-why-the-timing-still-makes-sense/feed",
@@ -509,7 +536,8 @@
   },
   {
     "path": "solar-and-battery-installation-faq",
-    "type": "blog"
+    "type": "blog",
+    "edited": true
   },
   {
     "path": "solar-and-battery-installation-faq/feed",
@@ -738,7 +766,8 @@
   },
   {
     "path": "solar-home-batteries-in-sonoma-the-complete-2026-guide-to-costs-savings-and-getting-started",
-    "type": "blog"
+    "type": "blog",
+    "edited": true
   },
   {
     "path": "solar-home-batteries-in-sonoma-the-complete-2026-guide-to-costs-savings-and-getting-started/feed",
@@ -751,7 +780,8 @@
   },
   {
     "path": "solar-panels-in-santa-rosa-ca-what-every-homeowner-should-know-before-installing-in-2026",
-    "type": "blog"
+    "type": "blog",
+    "edited": true
   },
   {
     "path": "solar-panels-in-santa-rosa-ca-what-every-homeowner-should-know-before-installing-in-2026/feed",
@@ -760,7 +790,8 @@
   },
   {
     "path": "stay-powered-through-any-weather-generac-standby-generators-with-a-free-7-year-warranty",
-    "type": "blog"
+    "type": "blog",
+    "edited": true
   },
   {
     "path": "stay-powered-through-any-weather-generac-standby-generators-with-a-free-7-year-warranty/feed",
@@ -782,7 +813,8 @@
   },
   {
     "path": "the-benefits-of-solar-battery-and-generator-integration",
-    "type": "blog"
+    "type": "blog",
+    "edited": true
   },
   {
     "path": "the-benefits-of-solar-battery-and-generator-integration/feed",
@@ -791,7 +823,8 @@
   },
   {
     "path": "the-importance-of-keeping-notifications-on",
-    "type": "blog"
+    "type": "blog",
+    "edited": true
   },
   {
     "path": "the-importance-of-keeping-notifications-on/feed",
@@ -809,7 +842,8 @@
   },
   {
     "path": "tips-for-avoiding-true-up-costs",
-    "type": "blog"
+    "type": "blog",
+    "edited": true
   },
   {
     "path": "tips-for-avoiding-true-up-costs/feed",
@@ -827,7 +861,8 @@
   },
   {
     "path": "top-solar-panel-manufacturers-to-consider",
-    "type": "blog"
+    "type": "blog",
+    "edited": true
   },
   {
     "path": "top-solar-panel-manufacturers-to-consider/feed",
@@ -836,7 +871,8 @@
   },
   {
     "path": "troubleshooting-your-tesla-solar-system",
-    "type": "blog"
+    "type": "blog",
+    "edited": true
   },
   {
     "path": "troubleshooting-your-tesla-solar-system/feed",
@@ -881,7 +917,8 @@
   },
   {
     "path": "vital-energy-solutions-named-best-solar-company",
-    "type": "blog"
+    "type": "blog",
+    "edited": true
   },
   {
     "path": "vital-energy-solutions-named-best-solar-company/feed",
@@ -899,7 +936,8 @@
   },
   {
     "path": "what-a-solar-installation-company-in-santa-rosa-should-offer-in-2026-solar-storage-solar-panels-and-backup-power",
-    "type": "blog"
+    "type": "blog",
+    "edited": true
   },
   {
     "path": "what-a-solar-installation-company-in-santa-rosa-should-offer-in-2026-solar-storage-solar-panels-and-backup-power/feed",
@@ -908,7 +946,8 @@
   },
   {
     "path": "what-does-installing-a-house-generator-in-san-rafael-really-involve",
-    "type": "blog"
+    "type": "blog",
+    "edited": true
   },
   {
     "path": "what-does-installing-a-house-generator-in-san-rafael-really-involve/feed",
@@ -917,7 +956,8 @@
   },
   {
     "path": "where-to-start-with-understanding-solar-energy-enphase-energy-101",
-    "type": "blog"
+    "type": "blog",
+    "edited": true
   },
   {
     "path": "where-to-start-with-understanding-solar-energy-enphase-energy-101/feed",
@@ -926,7 +966,8 @@
   },
   {
     "path": "why-installing-a-solar-panel-in-fountaingrove-ca-is-becoming-essential",
-    "type": "blog"
+    "type": "blog",
+    "edited": true
   },
   {
     "path": "why-installing-a-solar-panel-in-fountaingrove-ca-is-becoming-essential/feed",

@@ -31,7 +31,9 @@
 
 **Done (session 7):** `docs/features/llms-txt-ai-crawlers.spec.md`, all criteria pass. `/llms.txt` is prerendered (121 links, all known routes, no `noindex` pages). `robots.txt` names 6 AI search crawlers and 5 training crawlers, each with `Disallow: /api/`. The training policy is one flag, `allowTraining` in `newsite/data/ai-crawlers.ts` (`true`: the owner confirmed on Dec 12 that training crawlers may read the site).
 
-**Done (session 7, part 2):** SEO rewrite Phase 0 (`docs/features/content-seo-rewrite.spec.md`). `npm run seo:lint` reports on all 71 files; baseline saved in `newsite/content/seo/lint-baseline-2026-12-12.md` (0 files clean, 166 errors, 75 warnings; every file lacks `primaryKeyword`, 41 have H2 then H4 skips, 28 are orphans, 20 blog posts have no service or city link). The migration script now skips files marked `"rewritten": true` in the manifest, even with `--force`. Set that flag on a file BEFORE editing it. `/api/revalidate` deliberately not built: nothing is cached yet; build it with the reviews fetch.
+**Done (session 7, part 2):** SEO rewrite Phase 0 (`docs/features/content-seo-rewrite.spec.md`). `npm run seo:lint` reports on all 71 files; baseline saved in `newsite/content/seo/lint-baseline-2026-12-12.md` (0 files clean, 166 errors, 75 warnings; every file lacks `primaryKeyword`, 41 have H2 then H4 skips, 28 are orphans, 20 blog posts have no service or city link). The migration script now skips files marked `"rewritten": true` or `"edited": true` in the manifest, even with `--force`. Set `edited` on a file BEFORE any hand edit; set `rewritten` once it has been through the rewrite (seo:lint then fails on its errors).
+
+**Done (session 7, part 3):** fixed heading skips in 41 files (53 headings renumbered, mostly FAQ H4 to H3; marked `edited` in the manifest). seo:lint now 124 errors, 60 warnings, 0 heading skips. Content error spotted, not fixed: the FAQ heading in `battery-backup-in-kenwood-how-to-keep-your-home-powered-through-psps-season` says "House Generator in San Rafael" on a Kenwood battery post; leave for the Phase 3 rewrite. `/api/revalidate` deliberately not built: nothing is cached yet; build it with the reviews fetch.
 
 **Next (start here):**
 1. Add the 2 missing agency sites to the comparison once the owner sends the URLs: San Antonio Protection (an Angi listing gives sanantonioprotection.com, unconfirmed) and any "others".
@@ -49,7 +51,7 @@
 - Optional: an original square logo file, to replace the generated `public/logo-square.png`.
 - Check that the Termageddon subscription will stay active for the new site.
 
-Push status: `main` was pushed to `origin/main` on Dec 12 (up to `b105f13`). The SEO lint commit after it is not pushed.
+Push status: `main` was pushed to `origin/main` on Dec 12 (up to the session 7 heading-fix commit).
 
 ---
 

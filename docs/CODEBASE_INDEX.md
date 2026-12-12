@@ -68,7 +68,7 @@ Plugins in `next.config.ts` by string name (Turbopack): `remark-frontmatter`, `r
 - `seo/JsonLd`: script tag, escapes `<`
 
 ## Scripts (`newsite/scripts/`)
-- `migrate-content.ts`: mirror to MDX. `npm run migrate` (`--dry-run --only <path> --force --manifest-only`). Maps WordPress `?p=ID` shortlinks via mirror `og:url`, skips Divi theme header/footer, emits `<TermageddonPolicy>`. Do NOT `--force` after any hand edit. Entries with `"rewritten": true` in the manifest are skipped unless `--force-rewritten`.
+- `migrate-content.ts`: mirror to MDX. `npm run migrate` (`--dry-run --only <path> --force --manifest-only`). Maps WordPress `?p=ID` shortlinks via mirror `og:url`, skips Divi theme header/footer, emits `<TermageddonPolicy>`. Do NOT `--force` after any hand edit. Entries with `"rewritten": true` or `"edited": true` in the manifest are skipped unless `--force-rewritten`.
 - `migrate/manifest.json`, `migrate/report.md`
 - `check-links.ts`: `npm run check:links`, also runs as `prebuild` and `predev`. Checks root-relative hrefs in MDX and `data/nav.ts` against known routes; exit 1 in CI, warns locally. Writes `lib/generated/known-routes.json`.
 - `audit-redirects.ts`: `npm run audit:redirects` (`--json`, `--strict`)

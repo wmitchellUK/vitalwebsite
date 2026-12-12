@@ -13,8 +13,9 @@ const REPORT = join(ROOT, "scripts/migrate/report.md");
 const SKIP_TOP = /^(wp-.*|feed|xmlrpc.*)$/;
 const TYPES = ["blog", "page", "service-hub", "skip", "unclassified"] as const;
 type Type = (typeof TYPES)[number];
-// rewritten: set by hand when a file has been rewritten (content-seo-rewrite.spec.md). The script never overwrites it without --force-rewritten.
-type Entry = { path: string; type: Type; reason?: string; rewritten?: boolean };
+// rewritten: the file has been through the SEO rewrite (content-seo-rewrite.spec.md); seo:lint must pass on it.
+// edited: the file has hand edits but is not rewritten yet. The script overwrites neither without --force-rewritten.
+type Entry = { path: string; type: Type; reason?: string; rewritten?: boolean; edited?: boolean };
 
 const argv = process.argv.slice(2);
 const has = (f: string) => argv.includes(f);
@@ -151,8 +152,8 @@ const todo = manifest.filter((e) => ["blog", "page", "service-hub"].includes(e.t
 
 const keptRewritten: string[] = [];
 for (const e of todo) {
-  // Rewritten files are edited by hand. --force alone must not erase them.
-  if (e.rewritten && !forceRewritten) { keptRewritten.push(e.path); continue; }
+  // Rewritten and edited files are changed by hand. --force alone must not erase them.
+  if ((e.rewritten || e.edited) && !forceRewritten) { keptRewritten.push(e.path); continue; }
   const $ = load(e.path);
   const body = extractBody($, e.type);
   if (!body) { bodyMissing.push(e.path); warn(e.path, "body not found"); continue; }
@@ -223,7 +224,7 @@ const rep = [
   "# Migration report", "",
   `Mode: ${dry ? "dry-run" : "write"}${force ? " (force)" : ""}`, "",
   "## Counts by type", ...TYPES.map((t) => `- ${t}: ${c[t]}`), "",
-  `## Result`, `- written: ${written.length}`, `- unchanged: ${unchanged.length}`, `- rewritten, kept: ${keptRewritten.length}`, `- body missing: ${bodyMissing.length}`, `- images copied: ${copied.size}`, `- images not found: ${missingImages.size}`, "",
+  `## Result`, `- written: ${written.length}`, `- unchanged: ${unchanged.length}`, `- rewritten or edited, kept: ${keptRewritten.length}`, `- body missing: ${bodyMissing.length}`, `- images copied: ${copied.size}`, `- images not found: ${missingImages.size}`, "",
   ...(bodyMissing.length ? ["## Body not found", ...bodyMissing.map((p) => `- ${p}`), ""] : []),
   ...(missingImages.size ? ["## Images not found", ...[...missingImages].map((p) => `- ${p}`), ""] : []),
   "## Warnings", ...(Object.keys(warnings).length ? Object.entries(warnings).flatMap(([p, ms]) => [`### ${p}`, ...ms.map((m) => `- ${m}`)]) : ["none"]), "",
