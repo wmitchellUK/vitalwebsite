@@ -1,36 +1,45 @@
 # Session Handoff
 
-**Session:** 5 (Dec 12, 2026)
+**Session:** 6 (Dec 12, 2026)
 
 ---
 
 ## Summary (30-second read)
 
-**Done (sessions 1-4, see git log):** `newsite/` Next 16.5 app with home, 12 city hubs, 36 city x service pages, lead form, redirects and audit, plus the content migration (71 MDX files).
+**Done (sessions 1-5, see git log and the session 5 notes below):** `newsite/` Next 16.5 app: home, 12 city hubs, 36 city x service pages, lead form, redirects and audit, 71 migrated MDX pages at their old paths, `/blog` with pagination, sitemap (126 URLs), `check:links`, `proxy.ts` 404s. Lighthouse mobile 95-98 / a11y 100 / SEO 100. Build has 149 static pages.
 
-**Done (session 5):** `docs/features/blog-page-rendering.spec.md` built and checked (see its Status section for results and deviations).
-- All 71 migrated files render at their old root paths through `app/[slug]/page.tsx`, with canonical URLs, Open Graph and Twitter tags, and JSON-LD (`BlogPosting` or `WebPage`, plus `BreadcrumbList`).
-- `/blog` index with static pagination (`/blog/page/2` to `/5`).
-- Header and footer nav come from `data/nav.ts`. Mobile uses a no-JS menu.
-- The sitemap has 126 URLs. All of them return 200.
-- `npm run check:links` checks every internal link and runs before `dev` and `build`.
-- `proxy.ts` gives real 404 status for unknown paths.
-- Migration fixes, then re-run with `--force`:
-  - 392 broken `?p=ID` shortlinks are mapped to real paths.
-  - The Divi footer is removed from all 20 pages.
-  - Privacy and terms now render their Termageddon embed. The legal text was never in the mirror; it loads from Termageddon at runtime, as on the old site.
-- Accessibility fixes: buttons with white text use `accent-dark` `#bf5500` (AA contrast), tap targets are bigger, and LCP images use `preload` (`priority` is deprecated in Next 16).
-- Lighthouse mobile at 375 px: Performance 95-98, Accessibility 100, SEO 100. Build has 149 static pages.
-- `docs/CODEBASE_INDEX.md` is updated. The migration spec is marked tested.
+**Done (session 6):** the owner's plain-terms comparison of the new site against the current site and the agency portfolio sites. This was the pending conversation item from session 5.
+- Dashboard: https://claude.ai/artifact/Y2xmBPQmmhBTNgVqz4DG5e (private to the owner until they share it).
+- Homepages only. Lighthouse 12.8.2 mobile preset, 3 runs per site, median run by Performance score.
+- Results:
+
+| Site | Speed | Main content (LCP) | Page size | Requests |
+|---|---|---|---|---|
+| New site (local prod build) | 98 | 2.4 s | 213 KB | 13 |
+| Bleuwave, plumberphx.com | 94 | 3.0 s | 473 KB | 46 |
+| Dream Energy Solutions, dreamenergysolutions.ca | 92 | 3.3 s | 2,745 KB | 45 |
+| American Roofing, americanroofingnow.com | 89 | 3.2 s | 4,158 KB | 94 |
+| Current site (mirror, gzip) | 66 | 13.0 s | 3,977 KB | 104 |
+
+- Gaps found on the new homepage, where agency sites do better:
+  - There is no `og:image` on the homepage, and none on the city pages either. Blog posts fall back to `/logo.png`.
+  - There is no `FAQPage` schema on the homepage. City/service pages have it.
+  - There is no `AggregateRating` (review stars). American Roofing has it. This is blocked on real reviews.
+  - There are 4 `tel:` links, against up to 8 (Bleuwave).
+  - There are 4 schema types on the homepage, against 16-20 on the agency sites. Types the agency sites have and the new homepage lacks include `WebSite`, `Organization` and `OpeningHoursSpecification`.
+- The scripts and raw results are saved in `docs/comparison/`, so the comparison can be re-run (see Context).
 
 **Next (start here):**
-1. After the first deploy, run the Schema Markup Validator and Rich Results Test on 1 post and 1 page. This is the last open acceptance item in the rendering spec.
-2. `docs/features/content-seo-rewrite.spec.md`. Phase 0 is now smaller: privacy and terms are not truncated (Termageddon). Still to do: the lint baseline, and adding the `"rewritten": true` manifest flag to the migration script BEFORE any content edit.
-3. Specs still to write: OG images, `llms.txt`, AI-crawler robots rules, `/api/revalidate`, homepage, social cards.
-4. Optional: LCP is 2.3-2.9 s in simulated slow 4G, mostly render delay from CSS and fonts. The CLAUDE.md target is under 2.5 s. Measure on the deployed CDN before optimising.
+1. Add the 2 missing agency sites to the comparison once the owner sends the URLs: San Antonio Protection (an Angi listing gives sanantonioprotection.com, unconfirmed) and any "others".
+2. Fix the homepage gaps above. They are cheap: `og:image` on home and city pages (fits the unwritten OG images / social cards spec), plus `WebSite`, `Organization` and opening hours JSON-LD on home. Consider a homepage FAQ block.
+3. Carried over from session 5:
+   - After the first deploy, run the Schema Markup Validator and Rich Results Test on 1 post and 1 page. Re-run the comparison against the deployed URL at the same time.
+   - `docs/features/content-seo-rewrite.spec.md`: the lint baseline, and the `"rewritten": true` manifest flag BEFORE any content edit.
+   - Specs still to write: OG images, `llms.txt`, AI-crawler robots rules, `/api/revalidate`, homepage, social cards.
 
 **Blockers / needs from the owner:**
-- Real prices (FAQ ranges in `lib/faqs.ts` are placeholders). Real reviews (`data/reviews.json` is empty).
+- Agency site URLs: San Antonio Protection, plus any others.
+- Real prices (FAQ ranges in `lib/faqs.ts` are placeholders). Real reviews (`data/reviews.json` is empty; this also blocks review-stars schema).
 - `RESEND_API_KEY` and `LEAD_FROM_EMAIL` (lead email untested).
 - Search Console export before the SEO rewrite.
 - Approval to push. Local `main` is ahead of `origin/main` and NOT pushed.
@@ -38,23 +47,42 @@
 
 ---
 
-## Known Issues
+## Files Changed (session 6)
 
-- OUTSTANDING (deferred by the owner, Dec 12): the 4 place pages `anderson-valley`, `franklin`, `gold-country`, `small-vine` are not built, redirected or classified. Effects: `check:links` warns about 4 links (`/anderson-valley`, `/small-vine` in `commercial-solar-installations` and `incentives-rebates`), those links 404, and `audit:redirects` stays FAIL with 12 unmapped. Must be resolved before cutover.
-- 16 remote images are not in the mirror. Frontmatter images fall back to `/logo.png` for OG, with a build warning. Body images are a plain lazy `<img>` pointing at the old WordPress URL, so they break when WordPress is switched off. Replace them before cutover.
-- Some pages are thin, measured against the mirror (not an extraction gap): `knowledge-center` 56 words, `cities-we-power-with-clean-energy` 73, `residential` 77. Content work for the SEO spec.
-- Manifest types are still from the heuristic. No `service-hub` type exists. Service hubs render as `page`.
-- Rate limit in `/api/lead` is per-instance memory only.
-- Lead form submit is `bg-brand` with white text. Lighthouse passes it, but check it if the brand colour changes.
+- `HANDOFF.md`
+- `docs/comparison/README.md`: how to run, extend and read the comparison.
+- `docs/comparison/run.sh`: re-runs the whole comparison.
+- `docs/comparison/build_data.py`: turns Lighthouse JSON plus homepage HTML into the dashboard's data file.
+- `docs/comparison/gzserve.py`: static server for the mirror with gzip. It also handles the mirror's `?ver=` file names.
+- `docs/comparison/site-comparison-2026-12-12.json`: the data file uploaded to the dashboard.
+
+No app code changed.
 
 ---
 
-## Decisions Made (this session)
+## Branches
 
-- 404 status is handled by `proxy.ts` plus the generated `lib/generated/known-routes.json` (gitignored, written by `check:links`). A new top-level route must appear in `scripts/check-links.ts` or it will 404.
-- Legal pages keep the Termageddon embed (`<TermageddonPolicy>`). We don't copy the policy text.
-- License line `C10 & C36 Lic# 1114654, since 1971` comes from the old footer. It is stored in `data/business.ts` and shown in the author box and footer.
-- Do NOT run `npm run migrate -- --force` after any content edit (unchanged rule).
+- None (`main`).
+
+---
+
+## Decisions Made
+
+- **Current site is measured from the mirror, not live.** This follows the session 5 rule "do not fetch the live site". It is served with gzip, because plain `python -m http.server` sends no compression. That inflated the old site to 5.4 MB and LCP 25.6 s, which would have been unfair. Without the live server's own delay, the figures are likely kinder to the old site than reality.
+- **New site is measured as a local production build.** Lighthouse simulates the network (slow 4G, mid-range phone), so the figures compare fairly, but they must be re-checked on the deployed CDN.
+- **Lighthouse runs one at a time,** never in parallel: parallel runs skew the CPU timings.
+- **Live-site variance is real.** Bleuwave scored 62 / 94 / 95. Always use the median of 3 runs.
+- **Dashboard data is a fixed file**, not live. Re-running means uploading a new JSON to the dashboard's "Homepage test results" source.
+
+---
+
+## Known Issues (carried from session 5, unchanged)
+
+- OUTSTANDING (deferred by the owner, Dec 12): the 4 place pages `anderson-valley`, `franklin`, `gold-country`, `small-vine` are not built, redirected or classified. `check:links` warns about 4 links, and `audit:redirects` stays FAIL with 12 unmapped. Must be resolved before cutover.
+- 16 remote images are not in the mirror. Body images point at the old WordPress URLs and will break when WordPress is switched off. Replace them before cutover.
+- Thin pages: `knowledge-center` 56 words, `cities-we-power-with-clean-energy` 73, `residential` 77.
+- Manifest types are still from the heuristic. No `service-hub` type exists.
+- Rate limit in `/api/lead` is per-instance memory only.
 
 ---
 
@@ -62,15 +90,17 @@
 
 1. [ ] Read this handoff
 2. [ ] `cd newsite && npm install && npm run build` (expect 149 static pages, 4 unresolved-link warnings)
-3. [ ] `npm run audit:redirects` (expect 48 redirects, 12 unmapped, FAIL until the place pages and categories are decided)
-4. [ ] Ask the owner about the blockers above
-5. [ ] Start the SEO rewrite spec, or write the next spec
+3. [ ] Ask the owner for: the agency URLs, plus the blockers above
+4. [ ] Fix the homepage gaps (`og:image`, home JSON-LD), then re-run the comparison
+5. [ ] Or start the SEO rewrite spec, or write the next spec
 
 ---
 
 ## Context for Resuming
 
-- `newsite/AGENTS.md`: read `newsite/node_modules/next/dist/docs/` before writing Next code. Known Next 16 differences hit so far: no route segment configs; `notFound()` in a page keeps 200; `next/image` `priority` is deprecated (use `preload`); `middleware` is now `proxy.ts`.
-- Mirror is the source of truth: `site/vitalenergysolar.com/`. Do not fetch the live site.
-- `npm run start` shows up as `next-server` in `ps`. Kill it by port (`lsof -ti:3000`), not by name pattern.
-- Pending conversation item: the owner asked for a plain-terms comparison of the new site against the original and against the agency portfolio sites (Bleuwave, San Antonio Protection, Dream Energy Solutions, and others). This was paused by the owner and is still open.
+- **Re-running the comparison:** see `docs/comparison/README.md`. `newsite` must be built first. Then run `docs/comparison/run.sh <work-dir>` with a work dir outside the repo. It needs ports 3100 and 8082 free. To add a site, add a line to `SITES` in `run.sh`, a `curl` line for its HTML, and an entry in `SITES` in `build_data.py`. Upload the resulting JSON to the dashboard's data source.
+- Something else already runs `next-server` on port 3000; it was there before session 6. Kill it by port (`lsof -ti:3000`), not by name pattern, and only if it's yours.
+- `newsite/AGENTS.md`: read `newsite/node_modules/next/dist/docs/` before writing Next code. Next 16 differences so far: no route segment configs; `notFound()` in a page keeps 200; `next/image` `priority` is deprecated (use `preload`); `middleware` is now `proxy.ts`.
+- The mirror is the source of truth: `site/vitalenergysolar.com/`. Do not fetch the live site.
+- Do NOT run `npm run migrate -- --force` after any content edit.
+- A new top-level route must appear in `scripts/check-links.ts`, or `proxy.ts` will 404 it.
