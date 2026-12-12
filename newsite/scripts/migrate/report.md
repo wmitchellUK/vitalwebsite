@@ -1,6 +1,6 @@
 # Migration report
 
-Mode: write
+Mode: write (force)
 
 ## Counts by type
 - blog: 51
@@ -10,8 +10,8 @@ Mode: write
 - unclassified: 4
 
 ## Result
-- written: 0
-- unchanged: 71
+- written: 20
+- unchanged: 51
 - body missing: 0
 - images copied: 57
 - images not found: 16
