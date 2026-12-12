@@ -18,7 +18,9 @@ export const business = {
   license: "Licensed & insured electrical & plumbing contractor since 1971, C10 & C36 Lic# 1114654",
   description:
     "Solar panel installation, battery storage, and generator systems in Sonoma, Napa, and Marin counties, with 50+ years of combined experience.",
-  logo: "https://vitalenergysolar.com/wp-content/uploads/2025/04/Lotus-Logo-Local-Power.jpg",
+  // Served from public/. 512x512 (Google wants a logo at least 112x112). Made from public/logo.png;
+  // the old WordPress logo (Lotus-Logo-Local-Power.jpg) is not in the mirror. Replace with an original square file if the owner has one.
+  logo: "https://vitalenergysolar.com/logo-square.png",
   sameAs: [
     "https://www.facebook.com/vitalenergysolar",
     "https://twitter.com/vitalenergy6",
