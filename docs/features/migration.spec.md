@@ -84,6 +84,7 @@ Run: `npx tsx scripts/migrate-content.ts` from `newsite/`. Flags: `--dry-run` (r
 ## Status
 
 - [x] Spec complete
-- [x] Code in progress (script + draft manifest done; conversion untested until manifest reviewed)
-- [ ] Code done
-- [ ] Tested
+- [x] Code in progress
+- [x] Code done (session 5 fixes: `?p=ID` shortlinks mapped via mirror `og:url`, `../index.html` to `/`, Divi theme header/footer skipped, Termageddon embed kept as `<TermageddonPolicy>`)
+- [x] Tested (session 5): all 71 rendered files compared with the mirror by script; words within 10%, no links, images, lists or tables lost. Re-run is idempotent.
+- [ ] Manifest human review (types, the 4 place pages) still open

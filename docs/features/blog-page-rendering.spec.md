@@ -138,18 +138,18 @@ loadMdx(slug: string): Promise<React.ComponentType>  // dynamic import of the .m
 
 ## Acceptance Criteria
 
-- [ ] `npm run build` succeeds and lists one prerendered route per non-skipped, non-draft content file (51 blog + 20 page, minus unclassified), plus `/blog` and its pages.
-- [ ] Every URL in `scripts/audit/new-routes.json` that came from the migration resolves with HTTP 200 in `npm run start` (script check, not by eye).
-- [ ] `npm run audit:redirects` still reports 0 bad sources, 0 bad destinations; unmapped count is only the categories and unresolved places.
-- [ ] Each page has exactly one `<h1>`, a canonical URL equal to its own absolute URL, a unique `<title>` and meta description, and `og:` and `twitter:` tags (spot check 3 posts and 3 pages with view-source).
+- [x] `npm run build` succeeds and lists one prerendered route per non-skipped, non-draft content file (51 blog + 20 page, minus unclassified), plus `/blog` and its pages.
+- [x] Every URL in `scripts/audit/new-routes.json` that came from the migration resolves with HTTP 200 in `npm run start` (script check, not by eye).
+- [x] `npm run audit:redirects` still reports 0 bad sources, 0 bad destinations; unmapped count is only the categories and unresolved places.
+- [x] Each page has exactly one `<h1>`, a canonical URL equal to its own absolute URL, a unique `<title>` and meta description, and `og:` and `twitter:` tags (spot check 3 posts and 3 pages with view-source).
 - [ ] JSON-LD present and valid: `BlogPosting` + `BreadcrumbList` on a post, `WebPage` + `BreadcrumbList` on a page. Validated in the Schema Markup Validator and Rich Results Test for 1 post, 1 page, and 1 page with `faqs` (when one exists). No `Review` or `AggregateRating` anywhere.
-- [ ] Sitemap contains all indexable content with `lastmod`, and none of the `noindex` pages.
-- [ ] Internal link check: zero unresolved `/` links in MDX, or each is listed and accepted.
-- [ ] No page emits `et_pb_`, inline `<style>` from Divi, or a broken image URL.
-- [ ] Mobile layout (375 px): no horizontal scroll (tables scroll in a wrapper), tap targets at least 44 px, mobile call bar present and not covering the CTA.
-- [ ] Lighthouse mobile on 1 post and 1 page: Performance 90 or higher, SEO 100, Accessibility 95 or higher.
-- [ ] Frontmatter validation fails the build for a missing `title`, `description` or mismatched `slug` (test with a temporary bad file).
-- [ ] Hand-check 3 posts against the mirror text for a faithful render (links, lists, tables and images present).
+- [x] Sitemap contains all indexable content with `lastmod`, and none of the `noindex` pages.
+- [x] Internal link check: zero unresolved `/` links in MDX, or each is listed and accepted.
+- [x] No page emits `et_pb_`, inline `<style>` from Divi, or a broken image URL.
+- [x] Mobile layout (375 px): no horizontal scroll (tables scroll in a wrapper), tap targets at least 44 px, mobile call bar present and not covering the CTA.
+- [x] Lighthouse mobile on 1 post and 1 page: Performance 90 or higher, SEO 100, Accessibility 95 or higher.
+- [x] Frontmatter validation fails the build for a missing `title`, `description` or mismatched `slug` (test with a temporary bad file).
+- [x] Hand-check 3 posts against the mirror text for a faithful render (links, lists, tables and images present).
 
 ---
 
@@ -171,6 +171,24 @@ loadMdx(slug: string): Promise<React.ComponentType>  // dynamic import of the .m
 ## Status
 
 - [x] Spec complete
-- [ ] Code in progress
-- [ ] Code done
-- [ ] Tested
+- [x] Code in progress
+- [x] Code done (session 5)
+- [ ] Tested: all items checked except the external schema validators (need a deployed URL)
+
+### Session 5 results
+
+- Build: 149 static pages, 71 content routes, `/blog` + 4 paged routes.
+- All 126 sitemap URLs return 200 under `npm run start`. Unknown paths return 404 (via `proxy.ts`, see below).
+- Redirect audit: 48 redirects, 0 bad source, 0 bad destination, 12 unmapped (7 `/category/*`, 5 place pages).
+- Local check of all 73 content and blog pages: exactly one `<h1>`, canonical equals own URL, unique title and description, JSON-LD parses with required fields, no `Review`/`AggregateRating`. Schema Markup Validator and Rich Results Test still to run after deploy. No page has `faqs` yet.
+- Link check: 0 unresolved except `/anderson-valley`, `/small-vine` (owner decision).
+- Mirror comparison (all 71, script): words within 10%, no links, images, list items or tables lost. Only privacy/terms differ (Termageddon embed, below).
+- Lighthouse mobile 375 px: post perf 97 / a11y 100 / SEO 100; `about-us` 98/100/100; `/blog` 95/100/100. CLS 0. LCP 2.3 to 2.9 s simulated (render delay from CSS and fonts; outside this spec).
+
+### Deviations from this spec
+
+- Status 404: `notFound()` in a page keeps status 200 under Cache Components (shell streams first). `proxy.ts` checks paths against a generated route list and rewrites unknown ones to `/not-found` with 404.
+- Privacy and terms are a Termageddon embed loaded at runtime; the text was never in the mirror. Rendered by `<TermageddonPolicy>` (lazy script, fallback link), as on the old site. Not "too short" content.
+- Body images that are remote use a plain lazy `<img>`, so `images.remotePatterns` was not needed. Frontmatter images not in `public/` fall back to the default OG image with a build warning.
+- `<YouTube>` and `<Faq>` MDX components not built: no migrated file uses them (the migration strips iframes).
+- Blog index copy lives in `data/blog.ts`.
