@@ -20,12 +20,13 @@ export const blogPageCount = () => blogPage(1)!.pages;
 export function blogMetadata(n: number): Metadata {
   const title = n === 1 ? `${blogIndex.title} | ${business.name}` : `${blogIndex.title}, page ${n} | ${business.name}`;
   const url = abs(pagePath(n));
+  const description = n === 1 ? blogIndex.description : `Page ${n}. ${blogIndex.description}`;
   return {
     title,
-    description: blogIndex.description,
+    description,
     alternates: { canonical: url },
-    openGraph: { type: "website", title, description: blogIndex.description, url, siteName: business.name, images: [abs(DEFAULT_OG_IMAGE)] },
-    twitter: { card: "summary_large_image", title, description: blogIndex.description },
+    openGraph: { type: "website", title, description, url, siteName: business.name, images: [abs(DEFAULT_OG_IMAGE)] },
+    twitter: { card: "summary_large_image", title, description },
   };
 }
 
