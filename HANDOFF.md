@@ -30,7 +30,6 @@
 4. Optional: LCP is 2.3-2.9 s in simulated slow 4G, mostly render delay from CSS and fonts. The CLAUDE.md target is under 2.5 s. Measure on the deployed CDN before optimising.
 
 **Blockers / needs from the owner:**
-- Decide the 4 place pages: `anderson-valley`, `franklin`, `gold-country`, `small-vine`. `/anderson-valley` and `/small-vine` are linked from `commercial-solar-installations` and `incentives-rebates`; these are the only unresolved links.
 - Real prices (FAQ ranges in `lib/faqs.ts` are placeholders). Real reviews (`data/reviews.json` is empty).
 - `RESEND_API_KEY` and `LEAD_FROM_EMAIL` (lead email untested).
 - Search Console export before the SEO rewrite.
@@ -41,6 +40,7 @@
 
 ## Known Issues
 
+- OUTSTANDING (deferred by the owner, Dec 12): the 4 place pages `anderson-valley`, `franklin`, `gold-country`, `small-vine` are not built, redirected or classified. Effects: `check:links` warns about 4 links (`/anderson-valley`, `/small-vine` in `commercial-solar-installations` and `incentives-rebates`), those links 404, and `audit:redirects` stays FAIL with 12 unmapped. Must be resolved before cutover.
 - 16 remote images are not in the mirror. Frontmatter images fall back to `/logo.png` for OG, with a build warning. Body images are a plain lazy `<img>` pointing at the old WordPress URL, so they break when WordPress is switched off. Replace them before cutover.
 - Some pages are thin, measured against the mirror (not an extraction gap): `knowledge-center` 56 words, `cities-we-power-with-clean-energy` 73, `residential` 77. Content work for the SEO spec.
 - Manifest types are still from the heuristic. No `service-hub` type exists. Service hubs render as `page`.
