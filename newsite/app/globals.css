@@ -5,6 +5,8 @@
   --color-brand-dark: #066aab;
   --color-navy: #173040;
   --color-accent: #e56600;
+  /* Accent darkened for white text: 4.65:1 contrast (WCAG AA). #e56600 is 3.37:1. */
+  --color-accent-dark: #bf5500;
   --color-sun: #fca633;
   --font-sans: var(--font-figtree), system-ui, sans-serif;
   --font-display: var(--font-spartan), system-ui, sans-serif;

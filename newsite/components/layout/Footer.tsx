@@ -18,12 +18,12 @@ export function Footer() {
           <p className="font-display font-bold">Areas we serve</p>
           <ul className="mt-2 grid grid-cols-2 gap-1 text-sm sm:grid-cols-3">
             {cities.map((c) => (
-              <li key={c.slug}><Link href={`/cities/${c.slug}`} className="underline">{c.name}</Link></li>
+              <li key={c.slug}><Link href={`/cities/${c.slug}`} className="inline-block py-2 underline">{c.name}</Link></li>
             ))}
           </ul>
           <ul className="mt-4 flex gap-4 text-sm">
             {b.sameAs.map((u) => (
-              <li key={u}><a href={u} rel="noopener noreferrer me" className="underline">{new URL(u).hostname.replace("www.", "").split(".")[0]}</a></li>
+              <li key={u}><a href={u} rel="noopener noreferrer me" className="inline-block py-2 underline">{new URL(u).hostname.replace("www.", "").split(".")[0]}</a></li>
             ))}
           </ul>
         </div>
@@ -43,7 +43,7 @@ export function Footer() {
       <div className="mx-auto flex max-w-5xl flex-wrap gap-4 px-4 pb-8 text-sm text-white/80">
         <span>&copy; {b.name}</span>
         <span>{b.license}</span>
-        {legalNav.map((l) => <Link key={l.href} href={l.href} className="underline">{l.label}</Link>)}
+        {legalNav.map((l) => <Link key={l.href} href={l.href} className="inline-block py-2 underline">{l.label}</Link>)}
       </div>
     </footer>
   );

@@ -18,7 +18,7 @@ export function BlogIndex({ posts, page, pages }: { posts: ContentMeta[]; page: 
         </h1>
         <p className="mt-3 max-w-3xl text-lg">{blogIndex.description}</p>
         <div className="mt-8 grid gap-6 sm:grid-cols-2 md:grid-cols-3">
-          {posts.map((p) => <PostCard key={p.slug} post={p} />)}
+          {posts.map((p, i) => <PostCard key={p.slug} post={p} as="h2" priority={i === 0} />)}
         </div>
         <nav aria-label="Blog pages" className="mt-10 flex flex-wrap items-center gap-2">
           {page > 1 && <Link rel="prev" href={pagePath(page - 1)} className="rounded-md border px-4 py-3">Newer</Link>}

@@ -35,7 +35,7 @@ export function PostLayout({ post, related, crumbs, children }: Props) {
         </header>
         {post.image && size && (
           <Image src={post.image} alt={post.imageAlt ?? post.title} width={size.width} height={size.height}
-            priority sizes="(min-width: 768px) 720px, 100vw" className="mt-6 h-auto w-full rounded-lg" />
+            preload fetchPriority="high" sizes="(min-width: 768px) 720px, 100vw" className="mt-6 h-auto w-full rounded-lg" />
         )}
         {toc && <div className="mt-8"><Toc headings={post.headings} sticky={post.wordCount > 2500} /></div>}
         <div className="prose mt-8">{children}</div>
