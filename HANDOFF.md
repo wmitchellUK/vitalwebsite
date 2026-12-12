@@ -29,6 +29,12 @@
 - Write specs for the other features, then OG images.
 - Re-run `npm run audit:redirects` after each new section.
 
+**Session 4:**
+- Built `newsite/scripts/migrate-content.ts` (`npm run migrate`; flags `--dry-run --only --force --manifest-only`). Deps: cheerio, turndown.
+- Draft `scripts/migrate/manifest.json` written: 35 blog, 36 page, 48 skip (template), 78 skip (feed/category), 4 unclassified. NOT yet reviewed.
+- Heuristic issue: ~15 long-slug location posts (e.g. `how-to-go-solar-in-napa-ca-...`) typed `page` (no `article:published_time`). Likely should be `blog`. Review, edit manifest, then run conversion (not yet run).
+- Next: review manifest with user, `npm run migrate -- --dry-run`, then real run, spot-check 3 posts, grep for `et_pb_`, add routes to `scripts/audit/new-routes.json`.
+
 **Blockers:**
 - Real prices needed. FAQ price ranges in `lib/faqs.ts` are made-up placeholders (user approved placeholders for now).
 - Real customer reviews needed. `data/reviews.json` is empty. The mirror has none (Elfsight widget). Do not invent reviews, and do not add rating schema without them.

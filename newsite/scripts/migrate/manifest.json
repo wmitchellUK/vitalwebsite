@@ -1,0 +1,936 @@
+[
+  {
+    "path": "7-reasons-to-go-solar-in-sebastopol-with-vital-energy-solutions",
+    "type": "blog"
+  },
+  {
+    "path": "7-reasons-to-go-solar-in-sebastopol-with-vital-energy-solutions/feed",
+    "type": "skip",
+    "reason": "feed/category/comments"
+  },
+  {
+    "path": "about-us",
+    "type": "page"
+  },
+  {
+    "path": "anderson-valley",
+    "type": "unclassified",
+    "reason": "looks like a place, not a city: human decision"
+  },
+  {
+    "path": "anderson-valley/feed",
+    "type": "skip",
+    "reason": "feed/category/comments"
+  },
+  {
+    "path": "battery-backup-in-kenwood-how-to-keep-your-home-powered-through-psps-season",
+    "type": "page"
+  },
+  {
+    "path": "battery-backup-in-kenwood-how-to-keep-your-home-powered-through-psps-season/feed",
+    "type": "skip",
+    "reason": "feed/category/comments"
+  },
+  {
+    "path": "battery-for-a-solar-panel-in-kenwood-what-every-homeowner-needs-to-know-before-installing-in-2026",
+    "type": "page"
+  },
+  {
+    "path": "battery-for-a-solar-panel-in-kenwood-what-every-homeowner-needs-to-know-before-installing-in-2026/feed",
+    "type": "skip",
+    "reason": "feed/category/comments"
+  },
+  {
+    "path": "beyond-buzzwords-everyday-education-in-sustainable-living-with-solar-and-battery-backup-solutions",
+    "type": "blog"
+  },
+  {
+    "path": "beyond-buzzwords-everyday-education-in-sustainable-living-with-solar-and-battery-backup-solutions/feed",
+    "type": "skip",
+    "reason": "feed/category/comments"
+  },
+  {
+    "path": "boys-and-girls-club",
+    "type": "blog"
+  },
+  {
+    "path": "boys-and-girls-club/feed",
+    "type": "skip",
+    "reason": "feed/category/comments"
+  },
+  {
+    "path": "careers",
+    "type": "page"
+  },
+  {
+    "path": "category/blog",
+    "type": "skip",
+    "reason": "feed/category/comments"
+  },
+  {
+    "path": "category/blog/feed",
+    "type": "skip",
+    "reason": "feed/category/comments"
+  },
+  {
+    "path": "category/blog/page/2",
+    "type": "skip",
+    "reason": "feed/category/comments"
+  },
+  {
+    "path": "category/blog/page/3",
+    "type": "skip",
+    "reason": "feed/category/comments"
+  },
+  {
+    "path": "category/blog/page/4",
+    "type": "skip",
+    "reason": "feed/category/comments"
+  },
+  {
+    "path": "category/blog/page/5",
+    "type": "skip",
+    "reason": "feed/category/comments"
+  },
+  {
+    "path": "category/blog/page/6",
+    "type": "skip",
+    "reason": "feed/category/comments"
+  },
+  {
+    "path": "category/blog/page/7",
+    "type": "skip",
+    "reason": "feed/category/comments"
+  },
+  {
+    "path": "category/case-studies",
+    "type": "skip",
+    "reason": "feed/category/comments"
+  },
+  {
+    "path": "category/case-studies/feed",
+    "type": "skip",
+    "reason": "feed/category/comments"
+  },
+  {
+    "path": "category/latest-news",
+    "type": "skip",
+    "reason": "feed/category/comments"
+  },
+  {
+    "path": "category/latest-news/feed",
+    "type": "skip",
+    "reason": "feed/category/comments"
+  },
+  {
+    "path": "category/residential-battery-storage",
+    "type": "skip",
+    "reason": "feed/category/comments"
+  },
+  {
+    "path": "category/residential-battery-storage/feed",
+    "type": "skip",
+    "reason": "feed/category/comments"
+  },
+  {
+    "path": "category/residential-battery-storage/page/2",
+    "type": "skip",
+    "reason": "feed/category/comments"
+  },
+  {
+    "path": "category/residential-generator",
+    "type": "skip",
+    "reason": "feed/category/comments"
+  },
+  {
+    "path": "category/residential-generator/feed",
+    "type": "skip",
+    "reason": "feed/category/comments"
+  },
+  {
+    "path": "category/residential-solar-energy",
+    "type": "skip",
+    "reason": "feed/category/comments"
+  },
+  {
+    "path": "category/residential-solar-energy/feed",
+    "type": "skip",
+    "reason": "feed/category/comments"
+  },
+  {
+    "path": "category/self-help",
+    "type": "skip",
+    "reason": "feed/category/comments"
+  },
+  {
+    "path": "category/self-help/feed",
+    "type": "skip",
+    "reason": "feed/category/comments"
+  },
+  {
+    "path": "category/whitepapers",
+    "type": "skip",
+    "reason": "feed/category/comments"
+  },
+  {
+    "path": "category/whitepapers/feed",
+    "type": "skip",
+    "reason": "feed/category/comments"
+  },
+  {
+    "path": "cities-we-power-with-clean-energy",
+    "type": "page"
+  },
+  {
+    "path": "comments/feed",
+    "type": "skip",
+    "reason": "feed/category/comments"
+  },
+  {
+    "path": "commercial-battery-storage",
+    "type": "page"
+  },
+  {
+    "path": "commercial-generators",
+    "type": "page"
+  },
+  {
+    "path": "commercial-solar-installations",
+    "type": "page"
+  },
+  {
+    "path": "community-outreach",
+    "type": "page"
+  },
+  {
+    "path": "contact-vital",
+    "type": "page"
+  },
+  {
+    "path": "court-agrees-to-hear-lawsuit-against-nem3-rooftop-solar-decision",
+    "type": "blog"
+  },
+  {
+    "path": "court-agrees-to-hear-lawsuit-against-nem3-rooftop-solar-decision/feed",
+    "type": "skip",
+    "reason": "feed/category/comments"
+  },
+  {
+    "path": "decoding-nem2-a-crucial-update-for-multimeter-properties",
+    "type": "blog"
+  },
+  {
+    "path": "decoding-nem2-a-crucial-update-for-multimeter-properties/feed",
+    "type": "skip",
+    "reason": "feed/category/comments"
+  },
+  {
+    "path": "electric-generator-in-napa-ca-a-homeowners-guide-to-choosing-the-right-backup-solution",
+    "type": "page"
+  },
+  {
+    "path": "electric-generator-in-napa-ca-a-homeowners-guide-to-choosing-the-right-backup-solution/feed",
+    "type": "skip",
+    "reason": "feed/category/comments"
+  },
+  {
+    "path": "enphase-battery-system",
+    "type": "blog"
+  },
+  {
+    "path": "enphase-battery-system/feed",
+    "type": "skip",
+    "reason": "feed/category/comments"
+  },
+  {
+    "path": "enphase-energy-inc-innovation-timeline",
+    "type": "blog"
+  },
+  {
+    "path": "enphase-energy-inc-innovation-timeline/feed",
+    "type": "skip",
+    "reason": "feed/category/comments"
+  },
+  {
+    "path": "export-your-utility-history-with-pges-green-button-data",
+    "type": "blog"
+  },
+  {
+    "path": "export-your-utility-history-with-pges-green-button-data/feed",
+    "type": "skip",
+    "reason": "feed/category/comments"
+  },
+  {
+    "path": "franklin",
+    "type": "unclassified",
+    "reason": "looks like a place, not a city: human decision"
+  },
+  {
+    "path": "franklin/feed",
+    "type": "skip",
+    "reason": "feed/category/comments"
+  },
+  {
+    "path": "gold-country",
+    "type": "unclassified",
+    "reason": "looks like a place, not a city: human decision"
+  },
+  {
+    "path": "home-battery-backup-in-calistoga-why-every-home-still-needs-its-own-system-after-the-resiliency-center",
+    "type": "page"
+  },
+  {
+    "path": "home-battery-backup-in-calistoga-why-every-home-still-needs-its-own-system-after-the-resiliency-center/feed",
+    "type": "skip",
+    "reason": "feed/category/comments"
+  },
+  {
+    "path": "home-solar-power-system",
+    "type": "blog"
+  },
+  {
+    "path": "home-solar-power-system/feed",
+    "type": "skip",
+    "reason": "feed/category/comments"
+  },
+  {
+    "path": "how-battery-storage-in-san-rafael-ca-helps-homeowners-beat-time-of-use-rates-and-high-pge-bills",
+    "type": "page"
+  },
+  {
+    "path": "how-battery-storage-in-san-rafael-ca-helps-homeowners-beat-time-of-use-rates-and-high-pge-bills/feed",
+    "type": "skip",
+    "reason": "feed/category/comments"
+  },
+  {
+    "path": "how-do-you-choose-the-right-home-generator-in-san-rafael",
+    "type": "page"
+  },
+  {
+    "path": "how-do-you-choose-the-right-home-generator-in-san-rafael/feed",
+    "type": "skip",
+    "reason": "feed/category/comments"
+  },
+  {
+    "path": "how-do-you-choose-the-right-solar-battery-in-kenwood",
+    "type": "page"
+  },
+  {
+    "path": "how-do-you-choose-the-right-solar-battery-in-kenwood/feed",
+    "type": "skip",
+    "reason": "feed/category/comments"
+  },
+  {
+    "path": "how-homeowners-can-still-benefit-from-solar-incentives-after-2025",
+    "type": "blog"
+  },
+  {
+    "path": "how-homeowners-can-still-benefit-from-solar-incentives-after-2025/feed",
+    "type": "skip",
+    "reason": "feed/category/comments"
+  },
+  {
+    "path": "how-many-solar-panels-can-i-put-on-my-roof",
+    "type": "blog"
+  },
+  {
+    "path": "how-many-solar-panels-can-i-put-on-my-roof/feed",
+    "type": "skip",
+    "reason": "feed/category/comments"
+  },
+  {
+    "path": "how-to-change-the-oil-and-oil-filter-on-a-generac-home-standby-generator",
+    "type": "blog"
+  },
+  {
+    "path": "how-to-change-the-oil-and-oil-filter-on-a-generac-home-standby-generator/feed",
+    "type": "skip",
+    "reason": "feed/category/comments"
+  },
+  {
+    "path": "how-to-go-solar-in-napa-ca-the-complete-step-by-step-guide-for-2026",
+    "type": "page"
+  },
+  {
+    "path": "how-to-go-solar-in-napa-ca-the-complete-step-by-step-guide-for-2026/feed",
+    "type": "skip",
+    "reason": "feed/category/comments"
+  },
+  {
+    "path": "how-to-go-solar-in-novato-ca-the-step-by-step-process-every-marin-county-homeowner-should-know",
+    "type": "page"
+  },
+  {
+    "path": "how-to-go-solar-in-novato-ca-the-step-by-step-process-every-marin-county-homeowner-should-know/feed",
+    "type": "skip",
+    "reason": "feed/category/comments"
+  },
+  {
+    "path": "how-to-reconnect-your-wi-fi-to-your-enphase-system",
+    "type": "blog"
+  },
+  {
+    "path": "how-to-reconnect-your-wi-fi-to-your-enphase-system/feed",
+    "type": "skip",
+    "reason": "feed/category/comments"
+  },
+  {
+    "path": "how-to-transfer-ownership-of-your-enphase-solar-system",
+    "type": "blog"
+  },
+  {
+    "path": "how-to-transfer-ownership-of-your-enphase-solar-system/feed",
+    "type": "skip",
+    "reason": "feed/category/comments"
+  },
+  {
+    "path": "incentives-rebates",
+    "type": "page"
+  },
+  {
+    "path": "installing-solar-and-batteries-faq",
+    "type": "blog"
+  },
+  {
+    "path": "installing-solar-and-batteries-faq/feed",
+    "type": "skip",
+    "reason": "feed/category/comments"
+  },
+  {
+    "path": "introducing-the-new-franklin-apower2-new-battery-we-want-to-say-vital-is-now-installing",
+    "type": "blog"
+  },
+  {
+    "path": "introducing-the-new-franklin-apower2-new-battery-we-want-to-say-vital-is-now-installing/feed",
+    "type": "skip",
+    "reason": "feed/category/comments"
+  },
+  {
+    "path": "keep-your-solar-panels-sparkling-a-guide-to-spring-cleaning-in-sonoma-napa-and-marin-counties",
+    "type": "blog"
+  },
+  {
+    "path": "keep-your-solar-panels-sparkling-a-guide-to-spring-cleaning-in-sonoma-napa-and-marin-counties/feed",
+    "type": "skip",
+    "reason": "feed/category/comments"
+  },
+  {
+    "path": "knowledge-center",
+    "type": "page"
+  },
+  {
+    "path": "micro-grids",
+    "type": "page"
+  },
+  {
+    "path": "pre-oil-change-checks-for-generac-generators",
+    "type": "blog"
+  },
+  {
+    "path": "pre-oil-change-checks-for-generac-generators/feed",
+    "type": "skip",
+    "reason": "feed/category/comments"
+  },
+  {
+    "path": "privacy-policy",
+    "type": "page"
+  },
+  {
+    "path": "resi-gen-maintenance",
+    "type": "page"
+  },
+  {
+    "path": "residential",
+    "type": "page"
+  },
+  {
+    "path": "residential-battery-storage",
+    "type": "page"
+  },
+  {
+    "path": "residential-generators",
+    "type": "page"
+  },
+  {
+    "path": "residential-solar-installations",
+    "type": "page"
+  },
+  {
+    "path": "santa-rosa-ca",
+    "type": "skip",
+    "reason": "built from template"
+  },
+  {
+    "path": "santa-rosa-ca/battery-storage-in-santa-rosa-ca",
+    "type": "skip",
+    "reason": "built from template"
+  },
+  {
+    "path": "santa-rosa-ca/solar-installation-in-santa-rosa-ca",
+    "type": "skip",
+    "reason": "built from template"
+  },
+  {
+    "path": "santa-rosa-ca/standby-generator-in-santa-rosa-ca",
+    "type": "skip",
+    "reason": "built from template"
+  },
+  {
+    "path": "santa-rosa-solar-power-a-homeowners-10-step-guide-to-going-solar",
+    "type": "page"
+  },
+  {
+    "path": "santa-rosa-solar-power-a-homeowners-10-step-guide-to-going-solar/feed",
+    "type": "skip",
+    "reason": "feed/category/comments"
+  },
+  {
+    "path": "should-you-go-solar-in-santa-rosa-ca-in-2026-heres-why-the-timing-still-makes-sense",
+    "type": "page"
+  },
+  {
+    "path": "should-you-go-solar-in-santa-rosa-ca-in-2026-heres-why-the-timing-still-makes-sense/feed",
+    "type": "skip",
+    "reason": "feed/category/comments"
+  },
+  {
+    "path": "small-vine",
+    "type": "unclassified",
+    "reason": "looks like a place, not a city: human decision"
+  },
+  {
+    "path": "small-vine/feed",
+    "type": "skip",
+    "reason": "feed/category/comments"
+  },
+  {
+    "path": "solar",
+    "type": "page"
+  },
+  {
+    "path": "solar-and-battery-installation-faq",
+    "type": "blog"
+  },
+  {
+    "path": "solar-and-battery-installation-faq/feed",
+    "type": "skip",
+    "reason": "feed/category/comments"
+  },
+  {
+    "path": "solar-energy-battery-generator-bodega-bay-ca",
+    "type": "skip",
+    "reason": "built from template"
+  },
+  {
+    "path": "solar-energy-battery-generator-bodega-bay-ca/battery-storage-in-bodega-bay-ca",
+    "type": "skip",
+    "reason": "built from template"
+  },
+  {
+    "path": "solar-energy-battery-generator-bodega-bay-ca/solar-installation-company-in-bodega-bay-ca",
+    "type": "skip",
+    "reason": "built from template"
+  },
+  {
+    "path": "solar-energy-battery-generator-bodega-bay-ca/whole-home-generator-cost-in-bodega-bay-ca",
+    "type": "skip",
+    "reason": "built from template"
+  },
+  {
+    "path": "solar-energy-battery-generator-glen-ellen-ca",
+    "type": "skip",
+    "reason": "built from template"
+  },
+  {
+    "path": "solar-energy-battery-generator-glen-ellen-ca/battery-storage-in-glen-ellen-ca",
+    "type": "skip",
+    "reason": "built from template"
+  },
+  {
+    "path": "solar-energy-battery-generator-glen-ellen-ca/home-generator-installation-glen-ellen-ca",
+    "type": "skip",
+    "reason": "built from template"
+  },
+  {
+    "path": "solar-energy-battery-generator-glen-ellen-ca/solar-installation-in-glen-ellen-ca",
+    "type": "skip",
+    "reason": "built from template"
+  },
+  {
+    "path": "solar-energy-battery-generator-in-calistoga",
+    "type": "skip",
+    "reason": "built from template"
+  },
+  {
+    "path": "solar-energy-battery-generator-in-calistoga/battery-storage-in-calistoga-ca",
+    "type": "skip",
+    "reason": "built from template"
+  },
+  {
+    "path": "solar-energy-battery-generator-in-calistoga/solar-installation-company-in-calistoga-ca",
+    "type": "skip",
+    "reason": "built from template"
+  },
+  {
+    "path": "solar-energy-battery-generator-in-calistoga/whole-home-generator-cost-in-calistoga-ca",
+    "type": "skip",
+    "reason": "built from template"
+  },
+  {
+    "path": "solar-energy-battery-generator-in-san-rafael",
+    "type": "skip",
+    "reason": "built from template"
+  },
+  {
+    "path": "solar-energy-battery-generator-in-san-rafael/battery-storage-in-san-rafael-ca",
+    "type": "skip",
+    "reason": "built from template"
+  },
+  {
+    "path": "solar-energy-battery-generator-in-san-rafael/best-among-solar-companies-in-san-rafael-ca",
+    "type": "skip",
+    "reason": "built from template"
+  },
+  {
+    "path": "solar-energy-battery-generator-in-san-rafael/whole-home-generator-cost-in-san-rafael-ca",
+    "type": "skip",
+    "reason": "built from template"
+  },
+  {
+    "path": "solar-energy-battery-generator-in-st-helena",
+    "type": "skip",
+    "reason": "built from template"
+  },
+  {
+    "path": "solar-energy-battery-generator-in-st-helena/solar-installation-company-in-st-helena-ca",
+    "type": "skip",
+    "reason": "built from template"
+  },
+  {
+    "path": "solar-energy-battery-generator-in-st-helena/top-solar-battery-storage-in-st-helena-ca",
+    "type": "skip",
+    "reason": "built from template"
+  },
+  {
+    "path": "solar-energy-battery-generator-in-st-helena/whole-home-generator-cost-in-st-helena-ca",
+    "type": "skip",
+    "reason": "built from template"
+  },
+  {
+    "path": "solar-energy-battery-generator-kenwood-ca",
+    "type": "skip",
+    "reason": "built from template"
+  },
+  {
+    "path": "solar-energy-battery-generator-kenwood-ca/battery-storage-in-kenwood-ca",
+    "type": "skip",
+    "reason": "built from template"
+  },
+  {
+    "path": "solar-energy-battery-generator-kenwood-ca/solar-installation-company-in-kenwood-ca",
+    "type": "skip",
+    "reason": "built from template"
+  },
+  {
+    "path": "solar-energy-battery-generator-kenwood-ca/whole-home-generator-cost-in-kenwood-ca",
+    "type": "skip",
+    "reason": "built from template"
+  },
+  {
+    "path": "solar-energy-battery-generator-larkfield-ca",
+    "type": "skip",
+    "reason": "built from template"
+  },
+  {
+    "path": "solar-energy-battery-generator-larkfield-ca/battery-storage-in-larkfield-ca",
+    "type": "skip",
+    "reason": "built from template"
+  },
+  {
+    "path": "solar-energy-battery-generator-larkfield-ca/solar-installation-company-in-larkfield-ca",
+    "type": "skip",
+    "reason": "built from template"
+  },
+  {
+    "path": "solar-energy-battery-generator-larkfield-ca/whole-home-generator-in-larkfield-ca",
+    "type": "skip",
+    "reason": "built from template"
+  },
+  {
+    "path": "solar-energy-battery-generator-novato-ca",
+    "type": "skip",
+    "reason": "built from template"
+  },
+  {
+    "path": "solar-energy-battery-generator-novato-ca/battery-storage-in-novato-ca",
+    "type": "skip",
+    "reason": "built from template"
+  },
+  {
+    "path": "solar-energy-battery-generator-novato-ca/solar-installation-company-in-novato-ca",
+    "type": "skip",
+    "reason": "built from template"
+  },
+  {
+    "path": "solar-energy-battery-generator-novato-ca/whole-home-generator-cost-in-novato-ca",
+    "type": "skip",
+    "reason": "built from template"
+  },
+  {
+    "path": "solar-energy-generators-in-fountaingrove-ca",
+    "type": "skip",
+    "reason": "built from template"
+  },
+  {
+    "path": "solar-energy-generators-in-fountaingrove-ca/solar-battery-storage-fountaingrove-ca",
+    "type": "skip",
+    "reason": "built from template"
+  },
+  {
+    "path": "solar-energy-generators-in-fountaingrove-ca/solar-installation-company-in-fountaingrove-ca",
+    "type": "skip",
+    "reason": "built from template"
+  },
+  {
+    "path": "solar-energy-generators-in-fountaingrove-ca/whole-home-generator-cost-fountaingrove-ca",
+    "type": "skip",
+    "reason": "built from template"
+  },
+  {
+    "path": "solar-energy-generators-in-sebastopol-ca",
+    "type": "skip",
+    "reason": "built from template"
+  },
+  {
+    "path": "solar-energy-generators-in-sebastopol-ca/solar-battery-storage-in-sebastopol-ca",
+    "type": "skip",
+    "reason": "built from template"
+  },
+  {
+    "path": "solar-energy-generators-in-sebastopol-ca/solar-installation-in-sebastopol-ca",
+    "type": "skip",
+    "reason": "built from template"
+  },
+  {
+    "path": "solar-energy-generators-in-sebastopol-ca/whole-home-generator-in-sebastopol-ca",
+    "type": "skip",
+    "reason": "built from template"
+  },
+  {
+    "path": "solar-energy-in-napa-ca-battery-generator",
+    "type": "skip",
+    "reason": "built from template"
+  },
+  {
+    "path": "solar-energy-in-napa-ca-battery-generator/battery-storage-in-napa-ca",
+    "type": "skip",
+    "reason": "built from template"
+  },
+  {
+    "path": "solar-energy-in-napa-ca-battery-generator/best-among-solar-companies-in-napa-ca",
+    "type": "skip",
+    "reason": "built from template"
+  },
+  {
+    "path": "solar-energy-in-napa-ca-battery-generator/whole-home-generator-cost-in-napa-ca",
+    "type": "skip",
+    "reason": "built from template"
+  },
+  {
+    "path": "solar-home-batteries-in-sonoma-the-complete-2026-guide-to-costs-savings-and-getting-started",
+    "type": "page"
+  },
+  {
+    "path": "solar-home-batteries-in-sonoma-the-complete-2026-guide-to-costs-savings-and-getting-started/feed",
+    "type": "skip",
+    "reason": "feed/category/comments"
+  },
+  {
+    "path": "solar-maintenance",
+    "type": "page"
+  },
+  {
+    "path": "solar-panels-in-santa-rosa-ca-what-every-homeowner-should-know-before-installing-in-2026",
+    "type": "page"
+  },
+  {
+    "path": "solar-panels-in-santa-rosa-ca-what-every-homeowner-should-know-before-installing-in-2026/feed",
+    "type": "skip",
+    "reason": "feed/category/comments"
+  },
+  {
+    "path": "stay-powered-through-any-weather-generac-standby-generators-with-a-free-7-year-warranty",
+    "type": "blog"
+  },
+  {
+    "path": "stay-powered-through-any-weather-generac-standby-generators-with-a-free-7-year-warranty/feed",
+    "type": "skip",
+    "reason": "feed/category/comments"
+  },
+  {
+    "path": "terms",
+    "type": "page"
+  },
+  {
+    "path": "tesla-powerwall",
+    "type": "blog"
+  },
+  {
+    "path": "tesla-powerwall/feed",
+    "type": "skip",
+    "reason": "feed/category/comments"
+  },
+  {
+    "path": "the-benefits-of-solar-battery-and-generator-integration",
+    "type": "blog"
+  },
+  {
+    "path": "the-benefits-of-solar-battery-and-generator-integration/feed",
+    "type": "skip",
+    "reason": "feed/category/comments"
+  },
+  {
+    "path": "the-importance-of-keeping-notifications-on",
+    "type": "blog"
+  },
+  {
+    "path": "the-importance-of-keeping-notifications-on/feed",
+    "type": "skip",
+    "reason": "feed/category/comments"
+  },
+  {
+    "path": "the-self-generation-incentive-program-sgip",
+    "type": "blog"
+  },
+  {
+    "path": "the-self-generation-incentive-program-sgip/feed",
+    "type": "skip",
+    "reason": "feed/category/comments"
+  },
+  {
+    "path": "tips-for-avoiding-true-up-costs",
+    "type": "blog"
+  },
+  {
+    "path": "tips-for-avoiding-true-up-costs/feed",
+    "type": "skip",
+    "reason": "feed/category/comments"
+  },
+  {
+    "path": "tired-of-pge-shutoffs-why-homeowners-are-turning-to-home-battery-storage-in-santa-rosa-ca-for-peace-of-mind",
+    "type": "blog"
+  },
+  {
+    "path": "tired-of-pge-shutoffs-why-homeowners-are-turning-to-home-battery-storage-in-santa-rosa-ca-for-peace-of-mind/feed",
+    "type": "skip",
+    "reason": "feed/category/comments"
+  },
+  {
+    "path": "top-solar-panel-manufacturers-to-consider",
+    "type": "blog"
+  },
+  {
+    "path": "top-solar-panel-manufacturers-to-consider/feed",
+    "type": "skip",
+    "reason": "feed/category/comments"
+  },
+  {
+    "path": "troubleshooting-your-tesla-solar-system",
+    "type": "blog"
+  },
+  {
+    "path": "troubleshooting-your-tesla-solar-system/feed",
+    "type": "skip",
+    "reason": "feed/category/comments"
+  },
+  {
+    "path": "understanding-grid-tied-batteries-vs-backup-batteries",
+    "type": "blog"
+  },
+  {
+    "path": "understanding-grid-tied-batteries-vs-backup-batteries/feed",
+    "type": "skip",
+    "reason": "feed/category/comments"
+  },
+  {
+    "path": "unlocking-savings-a-guide-to-understanding-pge-electric-bills",
+    "type": "blog"
+  },
+  {
+    "path": "unlocking-savings-a-guide-to-understanding-pge-electric-bills/feed",
+    "type": "skip",
+    "reason": "feed/category/comments"
+  },
+  {
+    "path": "unwrapping-top-home-energy-storage-solutions",
+    "type": "blog"
+  },
+  {
+    "path": "unwrapping-top-home-energy-storage-solutions/feed",
+    "type": "skip",
+    "reason": "feed/category/comments"
+  },
+  {
+    "path": "vital-energy-solutions-introducing-the-enphase-app",
+    "type": "blog"
+  },
+  {
+    "path": "vital-energy-solutions-introducing-the-enphase-app/feed",
+    "type": "skip",
+    "reason": "feed/category/comments"
+  },
+  {
+    "path": "vital-energy-solutions-named-best-solar-company",
+    "type": "blog"
+  },
+  {
+    "path": "vital-energy-solutions-named-best-solar-company/feed",
+    "type": "skip",
+    "reason": "feed/category/comments"
+  },
+  {
+    "path": "vital-energy-solutions-your-trusted-local-solar-installer-in-sonoma-napa-and-marin-counties",
+    "type": "blog"
+  },
+  {
+    "path": "vital-energy-solutions-your-trusted-local-solar-installer-in-sonoma-napa-and-marin-counties/feed",
+    "type": "skip",
+    "reason": "feed/category/comments"
+  },
+  {
+    "path": "what-a-solar-installation-company-in-santa-rosa-should-offer-in-2026-solar-storage-solar-panels-and-backup-power",
+    "type": "page"
+  },
+  {
+    "path": "what-a-solar-installation-company-in-santa-rosa-should-offer-in-2026-solar-storage-solar-panels-and-backup-power/feed",
+    "type": "skip",
+    "reason": "feed/category/comments"
+  },
+  {
+    "path": "what-does-installing-a-house-generator-in-san-rafael-really-involve",
+    "type": "page"
+  },
+  {
+    "path": "what-does-installing-a-house-generator-in-san-rafael-really-involve/feed",
+    "type": "skip",
+    "reason": "feed/category/comments"
+  },
+  {
+    "path": "where-to-start-with-understanding-solar-energy-enphase-energy-101",
+    "type": "blog"
+  },
+  {
+    "path": "where-to-start-with-understanding-solar-energy-enphase-energy-101/feed",
+    "type": "skip",
+    "reason": "feed/category/comments"
+  },
+  {
+    "path": "why-installing-a-solar-panel-in-fountaingrove-ca-is-becoming-essential",
+    "type": "page"
+  },
+  {
+    "path": "why-installing-a-solar-panel-in-fountaingrove-ca-is-becoming-essential/feed",
+    "type": "skip",
+    "reason": "feed/category/comments"
+  }
+]

@@ -7,7 +7,8 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "audit:redirects": "tsx scripts/audit-redirects.ts"
+    "audit:redirects": "tsx scripts/audit-redirects.ts",
+    "migrate": "tsx scripts/migrate-content.ts"
   },
   "dependencies": {
     "next": "16.5.1",
@@ -19,10 +20,13 @@
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
+    "@types/turndown": "^5.0.6",
+    "cheerio": "^1.2.0",
     "eslint": "^10",
     "eslint-config-next": "16.5.1",
     "tailwindcss": "4.3.3",
     "tsx": "^4.23.16",
+    "turndown": "^7.2.5",
     "typescript": "^5"
   }
 }

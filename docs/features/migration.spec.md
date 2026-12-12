@@ -84,6 +84,6 @@ Run: `npx tsx scripts/migrate-content.ts` from `newsite/`. Flags: `--dry-run` (r
 ## Status
 
 - [x] Spec complete
-- [ ] Code in progress
+- [x] Code in progress (script + draft manifest done; conversion untested until manifest reviewed)
 - [ ] Code done
 - [ ] Tested
