@@ -1,0 +1,20 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand: #007aab;
+  --color-brand-dark: #066aab;
+  --color-navy: #173040;
+  --color-accent: #e56600;
+  --color-sun: #fca633;
+  --font-sans: var(--font-figtree), system-ui, sans-serif;
+  --font-display: var(--font-spartan), system-ui, sans-serif;
+}
+
+body {
+  color: var(--color-navy);
+  background: #fff;
+}
+
+h1, h2, h3 {
+  font-family: var(--font-display);
+}

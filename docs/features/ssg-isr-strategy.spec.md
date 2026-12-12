@@ -2,178 +2,75 @@
 
 ## Feature
 
-Build Vital Energy pages with **static generation (SSG)** for content pages and **incremental static regeneration (ISR)** for updates. No server-side rendering needed for content — all pages pre-built, served from CDN edge in ~100ms.
+Build Vital Energy pages with static generation (SSG) for content pages and incremental static regeneration (ISR) for updates. Content pages need no per-request server rendering. They are pre-built and served from the CDN edge.
 
----
+The app lives in `newsite/` and uses the Next.js App Router (Next 16) with `cacheComponents` and `partialPrefetching` enabled. This replaces the earlier Pages Router plan (`getStaticProps` / `getStaticPaths`).
 
 ## Why
 
-- **Speed:** SSG pages cached globally = ~1s load time vs. 4-8s WordPress
-- **SEO:** Pre-rendered HTML indexed by search engines immediately (no JS required)
-- **Cost:** No server compute per request = cheaper hosting
-- **Scale:** 100+ pages, same cost as 10 pages (CDN caching)
-- **Uptime:** No server to crash under traffic spikes
-
----
+- Speed: cached static pages load far faster than WordPress.
+- SEO and AI visibility: crawlers get complete HTML with no client JS needed.
+- Cost and scale: CDN caching makes 300 pages cost about the same as 10.
+- Uptime: no server to fail under traffic spikes.
 
 ## What
 
-### Pages to SSG (Pre-build at Deploy)
+### Routes (all prerendered at build)
 
-| Route | Build Time | Why |
-|-------|-----------|-----|
-| `/` (homepage) | Immediate | Static, rarely changes |
-| `/[city]` (10 pages) | ~1-2s | City intro + local stats |
-| `/[service]` (3 pages) | Immediate | Solar/battery/generator info |
-| `/[city]/[service]` (30+ pages) | ~10-30s | Templated, 10 cities × 3 services |
+| Route | Source | Count |
+|-------|--------|-------|
+| `/` | static | 1 |
+| `/cities` | static | 1 |
+| `/cities/[city]` | `generateStaticParams` over `data/cities.ts` | 12 |
+| `/cities/[city]/[service]` | `generateStaticParams`, cities x services | 36 |
+| `/sitemap.xml`, `/robots.txt` | metadata routes, static | 2 |
 
-**Total build time:** ~1-2 minutes for all pages at deploy time (Vercel optimizes).
+Service slugs: `solar`, `battery`, `generator`. Adding a city or service means adding a data entry. No other code changes.
 
-### Pages to ISR (Revalidate On-Demand)
+### URLs and legacy redirects
 
-Same pages as above, but with **revalidation time** to rebuild if content changes:
+New URLs are clean (`/cities/napa-ca/battery`). Every old WordPress URL 301s (permanent redirect) to its new URL. Redirects are generated from the `legacy` field on each city in `data/cities.ts` by `lib/redirects.ts`, and wired in `next.config.ts`. Old paths still need to be checked against the mirror in `site/`.
 
-```
-revalidate: 86400  // 24 hours — rebuild once per day
-```
+### ISR (Cache Components model)
 
-If you change city data or service description: Next.js rebuilds that page in background, serves old cached version until new one ready.
+With `cacheComponents: true`, route segment configs (`export const revalidate`, `dynamic`, `dynamicParams`) are not allowed and error at build. Do not use them.
 
-**On-demand revalidation** (optional): POST to `/api/revalidate?slug=santa-rosa/solar` rebuilds that page immediately.
+- Page content comes from local data files, so pages are fully static. Content changes ship by redeploy.
+- Time-based or external data (Google reviews, later) uses `"use cache"` with `cacheLife('days')` (or a custom profile).
+- On-demand refresh: `revalidateTag` / `updateTag` from a secret-protected `app/api/revalidate/route.ts`. Not built yet.
+- `generateStaticParams` must return at least one param. Unknown params call `notFound()`.
+- Params are async: `const { city } = await params`.
 
-### Pages to SSR (Server-Side Rendering)
+### Dynamic (server-rendered)
 
-None for content pages. Only SSR for:
-- `/api/leads` — form submissions (needs to write to database/email)
-- `/api/revalidate` — trigger ISR rebuilds
+Only route handlers:
+- `POST /api/lead`: validates, honeypot, in-memory rate limit, sends email through Resend. Env vars: `RESEND_API_KEY`, `LEAD_TO_EMAIL` (default `vital@developmentpeak.com`), `LEAD_FROM_EMAIL`.
+- `POST /api/revalidate`: planned.
 
----
+## Data
 
-## Input (Data Structure)
-
-### `lib/data.ts` Exports
-
-```typescript
-export const cities = [
-  { slug: 'santa-rosa', name: 'Santa Rosa', county: 'Sonoma', population: '177k' },
-  { slug: 'napa', name: 'Napa', county: 'Napa', population: '141k' },
-  // ... 8 more cities
-]
-
-export const services = [
-  { slug: 'solar', name: 'Solar Installations', description: '...' },
-  { slug: 'battery', name: 'Battery Storage', description: '...' },
-  { slug: 'generator', name: 'Generators', description: '...' },
-]
-
-export const pageData = {
-  'santa-rosa/solar': {
-    title: 'Solar Installations in Santa Rosa',
-    description: '...',
-    h1: 'Go Solar in Santa Rosa',
-    sections: [ /* content blocks */ ],
-    cta: { text: 'Get Free Quote', href: '/api/leads?service=solar&city=santa-rosa' }
-  }
-  // ... 29 more city/service combos
-}
-```
-
-### Next.js Config (`getStaticProps` + `getStaticPaths`)
-
-```typescript
-export async function getStaticPaths() {
-  const paths = cities.flatMap(city => 
-    services.map(service => ({
-      params: { city: city.slug, service: service.slug }
-    }))
-  )
-  return { paths, fallback: 'blocking' } // ISR: fallback if new combo added
-}
-
-export async function getStaticProps({ params }) {
-  return {
-    props: { data: pageData[`${params.city}/${params.service}`] },
-    revalidate: 86400 // ISR: rebuild once per 24h
-  }
-}
-```
-
----
-
-## Output
-
-### HTML on Disk
-
-After `npm run build`:
-- `.next/out/index.html` — homepage
-- `.next/out/santa-rosa/index.html` — city page
-- `.next/out/santa-rosa/solar/index.html` — city/service page
-- etc. (30+ HTML files, all pre-built)
-
-### On CDN (Vercel)
-
-```
-GET https://vitalenergysolar.com/santa-rosa/solar
-→ Served from edge cache (100-200ms)
-→ Cache hit for 24h, then revalidate in background
-```
-
----
-
-## Edge Cases
-
-### New City Added
-
-If you add a new city to `lib/data.ts`, what happens?
-
-**Current:** `getStaticPaths` only knows about existing cities. New city → 404 until rebuild.
-
-**Solution:** Use `fallback: 'blocking'`:
-```typescript
-return { paths, fallback: 'blocking' } // Generate missing page on-first-request
-```
-Then ISR kicks in: page cached for 24h, revalidated in background.
-
-### Content Changes Mid-Day
-
-User updates a service description. When does the site reflect it?
-
-1. Update `lib/data.ts`
-2. POST to `/api/revalidate?slug=solar` (or push to git, CI redeploys)
-3. Next.js rebuilds that page in background
-4. CDN serves old cached version while rebuild happens
-5. After rebuild, serves new version
-6. Next request gets new cached page
-
-**Time to live:** Old version up to 60s, then new one served.
-
----
+Config-driven TypeScript, no CMS:
+- `data/business.ts`: name, address, phone, email, geo, social links (single source for NAP).
+- `data/cities.ts`: `City { slug, name, county, geo, nearby[], legacy{} }`.
+- `data/services.ts`: `Service { slug, name, short, brands, intro, benefits, process }`.
+- `data/reviews.json`: real reviews only. Empty until supplied.
+- `lib/faqs.ts`: FAQ templates per city and city x service. Price figures are placeholders and must be replaced with real prices before launch.
 
 ## Acceptance Criteria
 
-- [ ] `getStaticPaths` generates 30+ city/service combos correctly
-- [ ] `getStaticProps` pulls data from `lib/data.ts` without errors
-- [ ] `npm run build` completes in < 2 minutes
-- [ ] Built HTML files exist in `.next/out/` for all routes
-- [ ] PageSpeed (Lighthouse) ≥ 80 on first load (no cache)
-- [ ] Load time ~1s from cache (browser DevTools)
-- [ ] New city added → generates page on first request (ISR fallback)
-- [ ] On-demand revalidation `/api/revalidate` rebuilds page correctly
-
----
-
-## Implementation Notes
-
-- Use Next.js `getStaticProps` / `getStaticPaths` (not getServerSideProps)
-- Keep data in `lib/data.ts` or JSON file (not API calls during build)
-- ISR revalidation happens in background — user gets old cached page while rebuild happens
-- For 300+ pages: consider removing `fallback: false` and using `fallback: 'blocking'` or `true` to avoid long build times
-
----
+- [x] `npm run build` prerenders all 12 city and 36 city x service routes.
+- [x] Built HTML contains JSON-LD (Service, FAQPage, BreadcrumbList) with no JS.
+- [x] A legacy URL returns a 308 redirect to the new URL.
+- [x] Sitemap is static and lists all pages.
+- [ ] Verify every redirect source exists in the mirror, and that no mirror URL is unmapped.
+- [ ] `use cache` / `cacheLife` applied to the reviews fetch.
+- [ ] `/api/revalidate` implemented and secret-protected.
+- [ ] Lighthouse mobile >= 80 on home, a city page and a city x service page.
+- [ ] Build completes in under 2 minutes.
 
 ## Status
 
-- [ ] Spec complete
-- [ ] Code in progress
+- [x] Spec complete
+- [x] Code in progress (home, city, city x service, lead API, sitemap, robots, redirects)
 - [ ] Code done
 - [ ] Tested
