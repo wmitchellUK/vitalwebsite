@@ -3,6 +3,7 @@ import type { ComponentProps } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { localImageSize } from "@/lib/images";
+import { TermageddonPolicy } from "@/components/content/TermageddonPolicy";
 
 function A({ href = "", children, ...rest }: ComponentProps<"a">) {
   if (href.startsWith("/") && !href.startsWith("//")) return <Link href={href}>{children}</Link>;
@@ -30,6 +31,7 @@ const components: MDXComponents = {
     console.warn(`[content] stray H1 rendered as h2: ${typeof children === "string" ? children : id}`);
     return <h2 id={id}>{children}</h2>;
   },
+  TermageddonPolicy,
   a: A,
   img: Img,
   table: (props) => (

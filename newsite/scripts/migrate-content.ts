@@ -131,7 +131,10 @@ const extractBody = ($: cheerio.CheerioAPI, type: Type): cheerio.Cheerio<any> | 
   const blocks = $(".et_pb_text_inner");
   if (!blocks.length) return null;
   const wrap = $("<div></div>");
-  blocks.each((_, el) => { if ($(el).parents(".et_pb_text_inner").length === 0) wrap.append($(el).clone()); });
+  // Skip nested blocks and the Divi theme-builder header/footer (shared site chrome, not page content).
+  blocks.each((_, el) => {
+    if ($(el).parents(".et_pb_text_inner, .et-l--header, .et-l--footer").length === 0) wrap.append($(el).clone());
+  });
   return wrap;
 };
 
@@ -149,6 +152,11 @@ for (const e of todo) {
   if (!body) { bodyMissing.push(e.path); warn(e.path, "body not found"); continue; }
 
   const outDir = e.type === "blog" ? "blog" : "pages";
+  // Termageddon legal-policy embed: the text loads at runtime and is not in the mirror. Keep it as a component.
+  body.find("#policy[data-policy-key]").each((_, el) => {
+    const $p = $(el);
+    $p.replaceWith(`<p>@@TERMAGEDDON ${$p.attr("data-policy-key")} ${$p.attr("data-extra") ?? ""}@@</p>`);
+  });
   body.find("script,style,noscript,form,iframe,.et_pb_code,.sharedaddy").remove();
   body.find("[class*=et_pb_]").each((_, el) => { const $e = $(el); if (!$e.text().trim() && !$e.find("img").length) $e.remove(); });
   body.find("img").each((_, el) => {
@@ -163,6 +171,7 @@ for (const e of todo) {
 
   let md = td.turndown(body.html() ?? "").replace(/\n{3,}/g, "\n\n").trim() + "\n";
   md = md.replace(/\[\/?et_[^\]]*\]/g, "");
+  md = md.replace(/@@TERMAGEDDON (\S+) ?(\S*)@@/g, (_, key, extra) => `<TermageddonPolicy policyKey="${key}" extra="${extra}" />`);
   if (!md.replace(/\s/g, "")) { bodyMissing.push(e.path); warn(e.path, "body empty after conversion"); continue; }
 
   const meta = (n: string) => $(`meta[property="${n}"]`).attr("content") || $(`meta[name="${n}"]`).attr("content");

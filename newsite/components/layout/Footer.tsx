@@ -42,6 +42,7 @@ export function Footer() {
       </div>
       <div className="mx-auto flex max-w-5xl flex-wrap gap-4 px-4 pb-8 text-sm text-white/80">
         <span>&copy; {b.name}</span>
+        <span>{b.license}</span>
         {legalNav.map((l) => <Link key={l.href} href={l.href} className="underline">{l.label}</Link>)}
       </div>
     </footer>
