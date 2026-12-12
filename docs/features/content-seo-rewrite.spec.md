@@ -129,7 +129,7 @@ Warnings (review):
 
 ## Implementation Notes
 
-- Depends on the blog/page rendering spec (not written yet) for H1 rendering, `BlogPosting` schema, canonical, `noindex` and sitemap `lastmod`. Lint and keyword planning (Phases 0 and 1) do not depend on it and can start now.
+- Depends on the blog/page rendering spec (`blog-page-rendering.spec.md`) for H1 rendering, `BlogPosting` schema, canonical, `noindex` and sitemap `lastmod`. Lint and keyword planning (Phases 0 and 1) do not depend on it and can start now.
 - Rewriting is editorial work. A model may draft, but every file gets a human read. Drafts are produced from the existing body and the keyword sheet only. Do not pull in new facts from memory. Facts come from the primary sources listed in the changelog.
 - Do not bulk-run the rewrite. Do one batch, review, adjust the principles if they are wrong, then continue. This keeps token use and risk down.
 - Lint uses `gray-matter` for frontmatter and the existing markdown AST (`remark`) for headings and links. No network calls. The shingle similarity check is local.
