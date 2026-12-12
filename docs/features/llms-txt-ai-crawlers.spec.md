@@ -52,7 +52,7 @@ AI visibility (ChatGPT, Gemini, Perplexity, Claude) is a stated project goal. As
 ## Implementation Notes
 
 - With Cache Components, a `GET` route handler with no runtime data is prerendered. Sync `fs` reads (content manifest) are fine; do not read `request`.
-- Default `allowTraining = true`: the goal is maximum AI visibility. This is the owner's call; flag it in the handoff.
+- `allowTraining = true`: the goal is maximum AI visibility. Confirmed by the owner on Dec 12, 2026.
 - Out of scope: `llms-full.txt` (full page text).
 
 ---

@@ -29,7 +29,7 @@
   - There are 4 schema types on the homepage, against 16-20 on the agency sites. Types the agency sites have and the new homepage lacks include `WebSite`, `Organization` and `OpeningHoursSpecification`.
 - The scripts and raw results are saved in `docs/comparison/`, so the comparison can be re-run (see Context).
 
-**Done (session 7):** `docs/features/llms-txt-ai-crawlers.spec.md`, all criteria pass. `/llms.txt` is prerendered (121 links, all known routes, no `noindex` pages). `robots.txt` names 6 AI search crawlers and 5 training crawlers, each with `Disallow: /api/`. The training policy is one flag, `allowTraining` in `newsite/data/ai-crawlers.ts` (default `true`).
+**Done (session 7):** `docs/features/llms-txt-ai-crawlers.spec.md`, all criteria pass. `/llms.txt` is prerendered (121 links, all known routes, no `noindex` pages). `robots.txt` names 6 AI search crawlers and 5 training crawlers, each with `Disallow: /api/`. The training policy is one flag, `allowTraining` in `newsite/data/ai-crawlers.ts` (`true`: the owner confirmed on Dec 12 that training crawlers may read the site).
 
 **Next (start here):**
 1. Add the 2 missing agency sites to the comparison once the owner sends the URLs: San Antonio Protection (an Angi listing gives sanantonioprotection.com, unconfirmed) and any "others".
@@ -45,7 +45,6 @@
 - `RESEND_API_KEY` and `LEAD_FROM_EMAIL` (lead email untested).
 - Search Console export before the SEO rewrite.
 - Optional: an original square logo file, to replace the generated `public/logo-square.png`.
-- Decide whether AI training crawlers (GPTBot, ClaudeBot, Google-Extended, Applebot-Extended, CCBot) may read the site. Currently allowed; set `allowTraining = false` to block them. AI search crawlers stay allowed either way.
 - Check that the Termageddon subscription will stay active for the new site.
 
 Push status: `main` was pushed to `origin/main` on Dec 12 (up to `5d84f9c`). No push approval is pending.

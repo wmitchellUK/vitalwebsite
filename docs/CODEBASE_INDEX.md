@@ -39,7 +39,7 @@ Returns a real 404 status for unknown page paths. With Cache Components, `notFou
 
 ## Data (`newsite/data/`)
 - `business.ts`: `business` (NAP, geo, sameAs, `license`). Only place NAP is defined.
-- `ai-crawlers.ts`: `aiCrawlers` (`search`, `training` user agents), `allowTraining` (default true, owner's call).
+- `ai-crawlers.ts`: `aiCrawlers` (`search`, `training` user agents), `allowTraining` (true, owner confirmed Dec 12).
 - `cities.ts`: `City`, `cities`, `getCity(slug)`. Each city has `legacy` WordPress paths.
 - `services.ts`: `ServiceSlug`, `Service`, `services` (record), `serviceList` (array)
 - `nav.ts`: `headerNav`, `footerNav` (groups), `legalNav`. The only place nav links are defined.
