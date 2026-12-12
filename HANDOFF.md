@@ -42,8 +42,10 @@
 - Real prices (FAQ ranges in `lib/faqs.ts` are placeholders). Real reviews (`data/reviews.json` is empty; this also blocks review-stars schema).
 - `RESEND_API_KEY` and `LEAD_FROM_EMAIL` (lead email untested).
 - Search Console export before the SEO rewrite.
-- Approval to push. Local `main` is ahead of `origin/main` and NOT pushed.
+- Optional: an original square logo file, to replace the generated `public/logo-square.png`.
 - Check that the Termageddon subscription will stay active for the new site.
+
+Push status: `main` was pushed to `origin/main` on Dec 12 (up to `5d84f9c`). No push approval is pending.
 
 ---
 
@@ -91,7 +93,7 @@ No app code changed.
 1. [ ] Read this handoff
 2. [ ] `cd newsite && npm install && npm run build` (expect 149 static pages, 4 unresolved-link warnings)
 3. [ ] Ask the owner for: the agency URLs, plus the blockers above
-4. [ ] Fix the homepage gaps (`og:image`, home JSON-LD), then re-run the comparison
+4. [x] Fix the homepage gaps (`og:image`, home JSON-LD), then re-run the comparison (done in session 6)
 5. [ ] Or start the SEO rewrite spec, or write the next spec
 
 ---
