@@ -1,6 +1,7 @@
 // Checks every root-relative link in content MDX and data/nav.ts against known routes.
-// Fails (exit 1) in CI, warns locally. Run: npm run check:links (also runs before build).
-import { readFileSync, readdirSync } from "node:fs";
+// Fails (exit 1) in CI, warns locally. Run: npm run check:links (also runs before build and dev).
+// Also writes lib/generated/known-routes.json for proxy.ts.
+import { mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { cities } from "../data/cities";
 import { serviceList } from "../data/services";
@@ -18,6 +19,10 @@ for (const c of getAllContent()) routes.add(`/${c.slug}`);
 const pages = Math.ceil(getListedPosts().length / blogIndex.perPage);
 for (let n = 2; n <= pages; n++) routes.add(`/blog/page/${n}`);
 for (const r of legacyRedirects()) routes.add(r.source);
+
+// proxy.ts reads this list to send a real 404 status for unknown paths (see proxy.ts).
+mkdirSync(join(process.cwd(), "lib/generated"), { recursive: true });
+writeFileSync(join(process.cwd(), "lib/generated/known-routes.json"), JSON.stringify([...routes].sort(), null, 1) + "\n");
 
 const bad: string[] = [];
 const check = (where: string, href: string) => {
