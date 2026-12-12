@@ -29,7 +29,9 @@ newsite/
 - `not-found/page.tsx`: target of the `proxy.ts` rewrite; calls `notFound()`.
 - `cities/page.tsx`, `cities/[city]/page.tsx`, `cities/[city]/[service]/page.tsx`: city templates (SSG)
 - `api/lead/route.ts`: POST lead form, Resend email, honeypot, rate limit
-- `sitemap.ts`: home, cities, city x service, `/blog` + pages, all indexable content (`lastModified` only when the file has a date). `robots.ts`, `icon.png`
+- `sitemap.ts`: home, cities, city x service, `/blog` + pages, all indexable content (`lastModified` only when the file has a date). `icon.png`
+- `robots.ts`: `*` group plus named groups for AI search and training crawlers from `data/ai-crawlers.ts`; each repeats `Disallow: /api/`.
+- `llms.txt/route.ts`: GET `/llms.txt` (llmstxt.org Markdown): NAP, services, cities by county with service links, `homeFaqs()`, indexable pages, blog under `## Optional`. Prerendered (○).
 - `globals.css`: brand tokens (`brand`, `brand-dark`, `navy`, `accent`, `accent-dark` #bf5500 for white text, `sun`) and `.prose` styles for MDX
 
 ## Proxy (`newsite/proxy.ts`)
@@ -37,6 +39,7 @@ Returns a real 404 status for unknown page paths. With Cache Components, `notFou
 
 ## Data (`newsite/data/`)
 - `business.ts`: `business` (NAP, geo, sameAs, `license`). Only place NAP is defined.
+- `ai-crawlers.ts`: `aiCrawlers` (`search`, `training` user agents), `allowTraining` (default true, owner's call).
 - `cities.ts`: `City`, `cities`, `getCity(slug)`. Each city has `legacy` WordPress paths.
 - `services.ts`: `ServiceSlug`, `Service`, `services` (record), `serviceList` (array)
 - `nav.ts`: `headerNav`, `footerNav` (groups), `legalNav`. The only place nav links are defined.
@@ -79,7 +82,7 @@ Plugins in `next.config.ts` by string name (Turbopack): `remark-frontmatter`, `r
 - No schema or form libraries. Resend is called with `fetch`.
 
 ## Not built yet
-Per-post generated OG images (MDX content uses frontmatter image or the default card), `llms.txt`, AI-crawler robots rules, `/api/revalidate`, `<YouTube>` component, `<Faq>` MDX block, service-hub content type, the 4 place pages, Google reviews integration.
+Per-post generated OG images (MDX content uses frontmatter image or the default card), `llms-full.txt`, `/api/revalidate`, `<YouTube>` component, `<Faq>` MDX block, service-hub content type, the 4 place pages, Google reviews integration.
 
 ## Session Updates
 
@@ -94,3 +97,5 @@ Per-post generated OG images (MDX content uses frontmatter image or the default 
 **Session 5 (Dec 12):** Built `blog-page-rendering.spec.md`: MDX wiring, loader, `[slug]` route, layouts, `/blog` with pagination, nav, sitemap, link check, proxy 404. Fixed the migration (shortlinks, theme footer, Termageddon). 149 static pages.
 
 **Session 6 (Dec 12):** Site comparison (`docs/comparison/`). Homepage gaps fixed: generated OG cards for home/city/city x service, `WebSite` + `FAQPage` JSON-LD and FAQ section on home, extra call button, proxy skips OG image routes.
+
+**Session 7 (Dec 12):** `llms-txt-ai-crawlers.spec.md`: `/llms.txt` route (121 links, all known routes), named AI-crawler groups in `robots.txt`, `llms.txt` added to `RESERVED_SLUGS`.
