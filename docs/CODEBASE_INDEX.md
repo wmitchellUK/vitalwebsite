@@ -70,7 +70,7 @@ Plugins in `next.config.ts` by string name (Turbopack): `remark-frontmatter`, `r
 ## Scripts (`newsite/scripts/`)
 - `migrate-content.ts`: mirror to MDX. `npm run migrate` (`--dry-run --only <path> --force --manifest-only`). Maps WordPress `?p=ID` shortlinks via mirror `og:url`, skips Divi theme header/footer, emits `<TermageddonPolicy>`. Do NOT `--force` after any hand edit. Entries with `"rewritten": true` or `"edited": true` in the manifest are skipped unless `--force-rewritten`.
 - `migrate/manifest.json`, `migrate/report.md`
-- `check-links.ts`: `npm run check:links`, also runs as `prebuild` and `predev`. Checks root-relative hrefs in MDX and `data/nav.ts` against known routes; exit 1 in CI, warns locally. Writes `lib/generated/known-routes.json`.
+- `check-links.ts`: `npm run check:links`, also runs as `prebuild` and `predev`. Checks root-relative hrefs in MDX and `data/nav.ts` against known routes; exit 1 in CI, warns locally. Writes `lib/generated/known-routes.json`. `DEFERRED` set: links to the 4 unbuilt place pages warn but do not fail CI (empty before cutover).
 - `audit-redirects.ts`: `npm run audit:redirects` (`--json`, `--strict`)
 - `audit/new-routes.json`, `audit/ignore.json`
 
@@ -103,3 +103,5 @@ Per-post generated OG images (MDX content uses frontmatter image or the default 
 **Session 7, part 2 (Dec 12):** SEO rewrite Phase 0. `scripts/seo-lint.ts` (`npm run seo:lint`, runs `check:links` first): spec lint rules via remark AST, near-duplicate check (5-word shingles, Jaccard >= 60%), MDX vs mirror word-count gaps. Writes `content/seo/lint-report.md`; baseline in `content/seo/lint-baseline-2026-12-12.md`. Exits 1 only for errors in files marked `"rewritten": true` in `scripts/migrate/manifest.json`. `migrate-content.ts` skips rewritten entries unless `--force-rewritten` (even with `--force`).
 
 **Session 7, part 4 (Dec 12):** `social-cards.spec.md`. OG cards prerendered (sync logo read in `lib/og.tsx`, `generateStaticParams` on city routes); League Spartan 700 `.woff` + OFL in `newsite/lib/fonts/`. Build: 199 static pages.
+
+**Session 7, part 5 (Dec 12):** Vercel project `vital-energy-solar` (account `vital-3229`), root `newsite/`, CLI deploys only, always `--environment preview`. `check-links.ts` `DEFERRED` list so the Vercel (CI) build passes.

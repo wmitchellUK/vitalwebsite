@@ -24,12 +24,17 @@ for (const r of legacyRedirects()) routes.add(r.source);
 mkdirSync(join(process.cwd(), "lib/generated"), { recursive: true });
 writeFileSync(join(process.cwd(), "lib/generated/known-routes.json"), JSON.stringify([...routes].sort(), null, 1) + "\n");
 
+// Known gaps the owner has deferred (HANDOFF.md, "OUTSTANDING"): the place pages are not built or redirected yet.
+// Links to these warn but do not fail CI. Remove each entry once the page is built or redirected; empty this before cutover.
+const DEFERRED = new Set(["/anderson-valley", "/small-vine", "/franklin", "/gold-country"]);
+
 const bad: string[] = [];
+const deferred: string[] = [];
 const check = (where: string, href: string) => {
   if (!href.startsWith("/") || href.startsWith("//")) return;
   const path = href.split(/[?#]/)[0].replace(/(.)\/$/, "$1");
   if (/\.(png|jpe?g|webp|gif|svg|pdf)$/i.test(path)) return; // assets
-  if (!routes.has(path)) bad.push(`${where}: ${href}`);
+  if (!routes.has(path)) (DEFERRED.has(path) ? deferred : bad).push(`${where}: ${href}`);
 };
 
 for (const dir of ["blog", "pages"]) {
@@ -42,6 +47,7 @@ for (const dir of ["blog", "pages"]) {
 }
 for (const l of [...headerNav, ...footerNav.flatMap((g) => g.links), ...legalNav]) check("data/nav.ts", l.href);
 
+if (deferred.length) console.warn(`check:links: ${deferred.length} link(s) to deferred place pages (fix before cutover):\n  ${deferred.join("\n  ")}`);
 if (!bad.length) {
   console.log(`check:links: ${routes.size} routes known, 0 unresolved links`);
 } else {

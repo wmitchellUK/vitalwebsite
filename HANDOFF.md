@@ -37,6 +37,14 @@
 
 **Done (session 7, part 4):** `docs/features/social-cards.spec.md`. All 49 share cards are now prerendered at build (were rendered per request): the async logo read blocked prerendering under Cache Components, and the city routes lacked `generateStaticParams`. Card text is League Spartan Bold (`newsite/lib/fonts/`, OFL). Build: 199 static pages.
 
+**Done (session 7, part 5): Vercel set up, first preview deployed.**
+- Account `vital-3229` (Hobby plan; production on the real domain needs Pro, since Hobby is non-commercial). Project `vital-energy-solar`, root `newsite/` (deploy from inside `newsite/`; `.vercel/` and `.env.local` there are gitignored). Not connected to GitHub: deploys are CLI only.
+- Preview: https://vital-energy-solar-q4oru2080-vital-3229.vercel.app. Protected by Vercel Authentication (302 to login for the public). Smoke test with `vercel curl <path> --deployment <url>`: home, city x service, `/blog`, `/about-us`, `/llms.txt`, `/robots.txt`, `/opengraph-image` 200; unknown path 404; legacy URL 308.
+- ALWAYS deploy with `vercel deploy --environment preview` until cutover. On a new project the first plain `vercel deploy` went to production (it failed at build, so no production alias exists).
+- The first build failed because Vercel sets `CI` and `check:links` exits 1 in CI. Links to the 4 deferred place pages are now in a `DEFERRED` list in `scripts/check-links.ts` (warn only). Empty that list before cutover.
+- Rich Results Test, Facebook/LinkedIn debuggers and a Lighthouse re-run cannot reach a protected preview. They need a protection bypass link or protection turned off (owner's call).
+- CLI: Vercel CLI 69.1.0 installed with npm (`/opt/homebrew/bin/vercel`); the stuck Homebrew copy (59.11.7) was removed. Vercel MCP server added to Claude Code user config; needs `/mcp` sign-in. Owner should enable 2FA on the Vercel account.
+
 **Next (start here):**
 1. Add the 2 missing agency sites to the comparison once the owner sends the URLs: San Antonio Protection (an Angi listing gives sanantonioprotection.com, unconfirmed) and any "others".
 2. DONE (session 6): homepage gaps fixed. Generated 1200x630 share cards (`lib/og.tsx`, `app/opengraph-image.tsx`, city and city x service `opengraph-image.tsx`), `DEFAULT_OG_IMAGE` now `/opengraph-image` (was the 459x79 logo), `WebSite` + `FAQPage` JSON-LD and FAQ section on home (`homeFaqs()`, no prices), call button by the form, `proxy.ts` matcher skips OG image routes (they 404'd otherwise). Re-measured: new homepage 100 (98/100/100), LCP 1.8 s, FAQ yes, share image yes, 8 schema types, 5 tel links. Dashboard data updated; copy in `docs/comparison/site-comparison-2026-12-12-homepage-fixes.json`. Still open: review stars (needs real reviews). (OG prerendering and bold card text fixed in session 7.) `business.logo` now points at `/logo-square.png` (512x512, made from `logo.png`). The old WordPress `Lotus-Logo-Local-Power.jpg` was not in the mirror; swap in an original square logo if the owner has one.
@@ -53,7 +61,7 @@
 - Optional: an original square logo file, to replace the generated `public/logo-square.png`.
 - Check that the Termageddon subscription will stay active for the new site.
 
-Push status: `main` was pushed to `origin/main` on Dec 12 (up to `da6216a`). The social-cards commit after it is not pushed.
+Push status: `main` was pushed to `origin/main` on Dec 12 (up to `527bbca`). The Vercel/check-links commit after it is not pushed.
 
 ---
 
