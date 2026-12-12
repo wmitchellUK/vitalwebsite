@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { business as b } from "@/data/business";
 import { cities } from "@/data/cities";
+import { footerNav, legalNav } from "@/data/nav";
 
 export function Footer() {
   return (
@@ -26,6 +27,22 @@ export function Footer() {
             ))}
           </ul>
         </div>
+      </div>
+      <div className="mx-auto grid max-w-5xl gap-8 border-t border-white/20 px-4 py-8 sm:grid-cols-3">
+        {footerNav.map((g) => (
+          <div key={g.heading}>
+            <p className="font-display font-bold">{g.heading}</p>
+            <ul className="mt-2 text-sm">
+              {g.links.map((l) => (
+                <li key={l.href}><Link href={l.href} className="inline-block py-1.5 underline">{l.label}</Link></li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+      <div className="mx-auto flex max-w-5xl flex-wrap gap-4 px-4 pb-8 text-sm text-white/80">
+        <span>&copy; {b.name}</span>
+        {legalNav.map((l) => <Link key={l.href} href={l.href} className="underline">{l.label}</Link>)}
       </div>
     </footer>
   );
