@@ -33,7 +33,7 @@
 - Built `newsite/scripts/migrate-content.ts` (`npm run migrate`; flags `--dry-run --only --force --manifest-only`). Deps: cheerio, turndown.
 - Draft `scripts/migrate/manifest.json` written: 35 blog, 36 page, 48 skip (template), 78 skip (feed/category), 4 unclassified. NOT yet reviewed.
 - Heuristic issue: ~15 long-slug location posts (e.g. `how-to-go-solar-in-napa-ca-...`) typed `page` (no `article:published_time`). Likely should be `blog`. Review, edit manifest, then run conversion (not yet run).
-- Next: review manifest with user, `npm run migrate -- --dry-run`, then real run, spot-check 3 posts, grep for `et_pb_`, add routes to `scripts/audit/new-routes.json`.
+- DONE (later in session 4): decision = blog URLs at root path. Migration run: 51 blog + 20 page MDX in `newsite/content/{blog,pages}`, 57 images in `public/{blog,pages}`. Re-run is idempotent. 16 remote images missing from mirror (see `scripts/migrate/report.md`), kept as remote URLs. Audit: 83 -> 12 unmapped (7 category pages, 4 places, anderson-valley). NOTE: routes are in `new-routes.json` but NO page route renders MDX yet; build blog/page rendering spec + routes next. Content needs human review for stale facts. Old next: review manifest with user, `npm run migrate -- --dry-run`, then real run, spot-check 3 posts, grep for `et_pb_`, add routes to `scripts/audit/new-routes.json`.
 
 **Blockers:**
 - Real prices needed. FAQ price ranges in `lib/faqs.ts` are made-up placeholders (user approved placeholders for now).

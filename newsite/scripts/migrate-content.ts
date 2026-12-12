@@ -85,7 +85,7 @@ const yamlStr = (s: string) => JSON.stringify(s);
 const stripHost = (u: string) => u.replace(/^https?:\/\/(www\.)?vitalenergysolar\.com/i, "");
 
 const copyImage = (p: string, src: string, outDir: string): string => {
-  const rel = stripHost(src).split(/[?#]/)[0];
+  const rel = stripHost(src).split(/[?#]/)[0].replace(/^(\.\.?\/)+/, "/");
   if (/^https?:\/\//i.test(rel)) { warn(p, `external image kept: ${src}`); return src; }
   const file = join(MIRROR, decodeURIComponent(rel.replace(/^\//, "")));
   if (!existsSync(file) || !statSync(file).isFile()) { missingImages.add(src); warn(p, `image not in mirror: ${src}`); return /^\//.test(rel) ? `https://www.vitalenergysolar.com${rel}` : src; }
