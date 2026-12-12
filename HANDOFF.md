@@ -31,13 +31,15 @@
 
 **Done (session 7):** `docs/features/llms-txt-ai-crawlers.spec.md`, all criteria pass. `/llms.txt` is prerendered (121 links, all known routes, no `noindex` pages). `robots.txt` names 6 AI search crawlers and 5 training crawlers, each with `Disallow: /api/`. The training policy is one flag, `allowTraining` in `newsite/data/ai-crawlers.ts` (`true`: the owner confirmed on Dec 12 that training crawlers may read the site).
 
+**Done (session 7, part 2):** SEO rewrite Phase 0 (`docs/features/content-seo-rewrite.spec.md`). `npm run seo:lint` reports on all 71 files; baseline saved in `newsite/content/seo/lint-baseline-2026-12-12.md` (0 files clean, 166 errors, 75 warnings; every file lacks `primaryKeyword`, 41 have H2 then H4 skips, 28 are orphans, 20 blog posts have no service or city link). The migration script now skips files marked `"rewritten": true` in the manifest, even with `--force`. Set that flag on a file BEFORE editing it. `/api/revalidate` deliberately not built: nothing is cached yet; build it with the reviews fetch.
+
 **Next (start here):**
 1. Add the 2 missing agency sites to the comparison once the owner sends the URLs: San Antonio Protection (an Angi listing gives sanantonioprotection.com, unconfirmed) and any "others".
 2. DONE (session 6): homepage gaps fixed. Generated 1200x630 share cards (`lib/og.tsx`, `app/opengraph-image.tsx`, city and city x service `opengraph-image.tsx`), `DEFAULT_OG_IMAGE` now `/opengraph-image` (was the 459x79 logo), `WebSite` + `FAQPage` JSON-LD and FAQ section on home (`homeFaqs()`, no prices), call button by the form, `proxy.ts` matcher skips OG image routes (they 404'd otherwise). Re-measured: new homepage 100 (98/100/100), LCP 1.8 s, FAQ yes, share image yes, 8 schema types, 5 tel links. Dashboard data updated; copy in `docs/comparison/site-comparison-2026-12-12-homepage-fixes.json`. Still open: review stars (needs real reviews); OG image routes render per request, not at build (Cache Components); OG card text is regular weight (no bold font loaded). `business.logo` now points at `/logo-square.png` (512x512, made from `logo.png`). The old WordPress `Lotus-Logo-Local-Power.jpg` was not in the mirror; swap in an original square logo if the owner has one.
 3. Carried over from session 5:
    - After the first deploy, run the Schema Markup Validator and Rich Results Test on 1 post and 1 page. Re-run the comparison against the deployed URL at the same time.
-   - `docs/features/content-seo-rewrite.spec.md`: the lint baseline, and the `"rewritten": true` manifest flag BEFORE any content edit.
-   - Specs still to write: OG images, `/api/revalidate`, homepage, social cards. (`llms.txt` + AI-crawler rules done in session 7.)
+   - SEO rewrite Phase 1 (`keywords.json` with the owner) needs the Search Console export.
+   - Specs still to write: OG images, homepage, social cards. `/api/revalidate` waits for the reviews fetch. (`llms.txt` + AI-crawler rules done in session 7.)
 
 **Blockers / needs from the owner:**
 - Agency site URLs: San Antonio Protection, plus any others.
@@ -47,7 +49,7 @@
 - Optional: an original square logo file, to replace the generated `public/logo-square.png`.
 - Check that the Termageddon subscription will stay active for the new site.
 
-Push status: `main` was pushed to `origin/main` on Dec 12 (up to `5d84f9c`). No push approval is pending.
+Push status: `main` was pushed to `origin/main` on Dec 12 (up to `b105f13`). The SEO lint commit after it is not pushed.
 
 ---
 

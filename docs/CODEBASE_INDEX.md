@@ -14,7 +14,7 @@ newsite/
 ├── data/             business, cities, services, nav, blog, reviews.json
 ├── lib/              content.ts, images.ts, blog.ts, schema/, faqs.ts, redirects.ts, generated/ (gitignored)
 ├── public/           logo.png, blog/, pages/ (migrated images)
-├── scripts/          migrate-content.ts, check-links.ts, audit-redirects.ts
+├── scripts/          migrate-content.ts, check-links.ts, audit-redirects.ts, seo-lint.ts
 ├── mdx-components.tsx
 ├── proxy.ts
 └── next.config.ts    wraps config with createMDX
@@ -68,7 +68,7 @@ Plugins in `next.config.ts` by string name (Turbopack): `remark-frontmatter`, `r
 - `seo/JsonLd`: script tag, escapes `<`
 
 ## Scripts (`newsite/scripts/`)
-- `migrate-content.ts`: mirror to MDX. `npm run migrate` (`--dry-run --only <path> --force --manifest-only`). Maps WordPress `?p=ID` shortlinks via mirror `og:url`, skips Divi theme header/footer, emits `<TermageddonPolicy>`. Do NOT `--force` after any hand edit or SEO rewrite.
+- `migrate-content.ts`: mirror to MDX. `npm run migrate` (`--dry-run --only <path> --force --manifest-only`). Maps WordPress `?p=ID` shortlinks via mirror `og:url`, skips Divi theme header/footer, emits `<TermageddonPolicy>`. Do NOT `--force` after any hand edit. Entries with `"rewritten": true` in the manifest are skipped unless `--force-rewritten`.
 - `migrate/manifest.json`, `migrate/report.md`
 - `check-links.ts`: `npm run check:links`, also runs as `prebuild` and `predev`. Checks root-relative hrefs in MDX and `data/nav.ts` against known routes; exit 1 in CI, warns locally. Writes `lib/generated/known-routes.json`.
 - `audit-redirects.ts`: `npm run audit:redirects` (`--json`, `--strict`)
@@ -99,3 +99,5 @@ Per-post generated OG images (MDX content uses frontmatter image or the default 
 **Session 6 (Dec 12):** Site comparison (`docs/comparison/`). Homepage gaps fixed: generated OG cards for home/city/city x service, `WebSite` + `FAQPage` JSON-LD and FAQ section on home, extra call button, proxy skips OG image routes.
 
 **Session 7 (Dec 12):** `llms-txt-ai-crawlers.spec.md`: `/llms.txt` route (121 links, all known routes), named AI-crawler groups in `robots.txt`, `llms.txt` added to `RESERVED_SLUGS`.
+
+**Session 7, part 2 (Dec 12):** SEO rewrite Phase 0. `scripts/seo-lint.ts` (`npm run seo:lint`, runs `check:links` first): spec lint rules via remark AST, near-duplicate check (5-word shingles, Jaccard >= 60%), MDX vs mirror word-count gaps. Writes `content/seo/lint-report.md`; baseline in `content/seo/lint-baseline-2026-12-12.md`. Exits 1 only for errors in files marked `"rewritten": true` in `scripts/migrate/manifest.json`. `migrate-content.ts` skips rewritten entries unless `--force-rewritten` (even with `--force`).

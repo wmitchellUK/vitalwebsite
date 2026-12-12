@@ -2,6 +2,7 @@ import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, statSyn
 import { dirname, join, resolve } from "node:path";
 import { createHash } from "node:crypto";
 import * as cheerio from "cheerio";
+import type { AnyNode } from "domhandler";
 import TurndownService from "turndown";
 import { legacyRedirects } from "../lib/redirects";
 
@@ -12,13 +13,15 @@ const REPORT = join(ROOT, "scripts/migrate/report.md");
 const SKIP_TOP = /^(wp-.*|feed|xmlrpc.*)$/;
 const TYPES = ["blog", "page", "service-hub", "skip", "unclassified"] as const;
 type Type = (typeof TYPES)[number];
-type Entry = { path: string; type: Type; reason?: string };
+// rewritten: set by hand when a file has been rewritten (content-seo-rewrite.spec.md). The script never overwrites it without --force-rewritten.
+type Entry = { path: string; type: Type; reason?: string; rewritten?: boolean };
 
 const argv = process.argv.slice(2);
 const has = (f: string) => argv.includes(f);
 const only = argv.includes("--only") ? argv[argv.indexOf("--only") + 1] : undefined;
 const dry = has("--dry-run");
 const force = has("--force");
+const forceRewritten = has("--force-rewritten");
 
 if (!existsSync(MIRROR)) { console.error(`Mirror not found: ${MIRROR}`); process.exit(1); }
 
@@ -126,7 +129,7 @@ const rewriteLink = (p: string, href: string): string => {
   return h;
 };
 
-const extractBody = ($: cheerio.CheerioAPI, type: Type): cheerio.Cheerio<any> | null => {
+const extractBody = ($: cheerio.CheerioAPI, type: Type): cheerio.Cheerio<AnyNode> | null => {
   if (type === "blog") { const b = $("div.et_pb_post_content").first(); return b.length ? b : null; }
   const blocks = $(".et_pb_text_inner");
   if (!blocks.length) return null;
@@ -146,7 +149,10 @@ const unchanged: string[] = [];
 const bodyMissing: string[] = [];
 const todo = manifest.filter((e) => ["blog", "page", "service-hub"].includes(e.type) && (!only || e.path === only));
 
+const keptRewritten: string[] = [];
 for (const e of todo) {
+  // Rewritten files are edited by hand. --force alone must not erase them.
+  if (e.rewritten && !forceRewritten) { keptRewritten.push(e.path); continue; }
   const $ = load(e.path);
   const body = extractBody($, e.type);
   if (!body) { bodyMissing.push(e.path); warn(e.path, "body not found"); continue; }
@@ -217,7 +223,7 @@ const rep = [
   "# Migration report", "",
   `Mode: ${dry ? "dry-run" : "write"}${force ? " (force)" : ""}`, "",
   "## Counts by type", ...TYPES.map((t) => `- ${t}: ${c[t]}`), "",
-  `## Result`, `- written: ${written.length}`, `- unchanged: ${unchanged.length}`, `- body missing: ${bodyMissing.length}`, `- images copied: ${copied.size}`, `- images not found: ${missingImages.size}`, "",
+  `## Result`, `- written: ${written.length}`, `- unchanged: ${unchanged.length}`, `- rewritten, kept: ${keptRewritten.length}`, `- body missing: ${bodyMissing.length}`, `- images copied: ${copied.size}`, `- images not found: ${missingImages.size}`, "",
   ...(bodyMissing.length ? ["## Body not found", ...bodyMissing.map((p) => `- ${p}`), ""] : []),
   ...(missingImages.size ? ["## Images not found", ...[...missingImages].map((p) => `- ${p}`), ""] : []),
   "## Warnings", ...(Object.keys(warnings).length ? Object.entries(warnings).flatMap(([p, ms]) => [`### ${p}`, ...ms.map((m) => `- ${m}`)]) : ["none"]), "",

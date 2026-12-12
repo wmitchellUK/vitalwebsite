@@ -10,6 +10,7 @@
     "audit:redirects": "tsx scripts/audit-redirects.ts",
     "migrate": "tsx scripts/migrate-content.ts",
     "check:links": "tsx scripts/check-links.ts",
+    "seo:lint": "tsx scripts/check-links.ts && tsx scripts/seo-lint.ts",
     "prebuild": "tsx scripts/check-links.ts",
     "predev": "tsx scripts/check-links.ts"
   },

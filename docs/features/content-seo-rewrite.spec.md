@@ -26,6 +26,8 @@ The goal is 3x lead volume. The migrated text was written for WordPress and Divi
 
 Re-measure these numbers with the lint script (below) at the start and end of the work.
 
+**Lint baseline (Dec 12, 2026, `newsite/content/seo/lint-baseline-2026-12-12.md`):** 71 files, 0 without errors, 166 errors, 75 warnings. Errors by file: `primary-keyword` 71 (none set yet), `heading-skip` 41 (mostly H2 then H4 in FAQ blocks), `orphan` 28, `no-money-link` 20 blog posts, `broken-link` 2 (the place pages), `description` 1 (104 characters). Warnings: `thin` 24, `no-h2` 21, `stale-year` 15, `year-in-title` 7, `external-links` 6, `near-duplicate` 1 pair (`commercial-battery-storage` / `residential-battery-storage`, 78%). Extraction gaps against the mirror: none.
+
 ---
 
 ## What (Functional Details)
@@ -114,7 +116,7 @@ Warnings (review):
 
 ## Acceptance Criteria
 
-- [ ] `npm run seo:lint` runs and reports on all 71 files. Baseline report saved.
+- [x] `npm run seo:lint` runs and reports on all 71 files. Baseline report saved.
 - [ ] `keywords.json` has an entry and an action for every indexable file, and no two files share a primary keyword.
 - [ ] Zero lint errors on every file marked rewritten.
 - [ ] Every rewritten file has `primaryKeyword`, `author`, `reviewed`, and a changelog entry listing sources for verified facts.
@@ -142,6 +144,6 @@ Warnings (review):
 ## Status
 
 - [x] Spec complete
-- [ ] Code in progress
+- [x] Code in progress (Phase 0 done: `seo:lint`, baseline, `rewritten` guard in the migration script)
 - [ ] Code done
 - [ ] Tested
