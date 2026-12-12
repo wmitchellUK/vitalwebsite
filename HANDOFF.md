@@ -20,9 +20,12 @@
 - Result: 48 redirects, 0 bad sources/destinations. 83 mirror URLs unmapped (about, contact, careers, privacy, terms, service hubs, ~55 blog posts, some category pages). Clears as pages ship; add routes to `scripts/audit/new-routes.json`, do not ignore them.
 - To check: `/anderson-valley`, `/franklin`, `/small-vine`, `/gold-country` look like non-city pages.
 
+**Session 3 end:** Migration spec written (`docs/features/migration.spec.md`). No migration code yet. Redirect audit committed and pushed.
+
 **Next:**
 - Open Graph images (`next/og`), `llms.txt`, robots rules for AI crawlers, `/api/revalidate`.
-- Migration script: parse mirror HTML in `site/vitalenergysolar.com/` into data overrides and MDX. Then blog and knowledge pages, service hubs, about/contact/careers/privacy/terms.
+- Migration script per `docs/features/migration.spec.md` (start here). Then a blog/page rendering spec and routes, service hubs, about/contact/careers/privacy/terms.
+- Decide before building: blog URLs at the old root path, or under `/blog/` with 301s. The spec recommends the old root path.
 - Write specs for the other features, then OG images.
 - Re-run `npm run audit:redirects` after each new section.
 
@@ -62,10 +65,11 @@ None. Work is on `main`, pushed to `git@github.com:wmitchellUK/vitalwebsite.git`
 ## Next Session Checklist
 
 1. [ ] Read this handoff (30 seconds)
-2. [ ] Read `docs/features/ssg-isr-strategy.spec.md`
+2. [ ] Read `docs/features/migration.spec.md`
 3. [ ] `cd newsite && npm install && npm run build` (expect 70 static pages, no errors)
-4. [ ] Write the missing feature specs in `docs/features/` (only the SSG spec exists) before building more
-5. [ ] Start with Open Graph images, or the redirect audit script
+4. [ ] `npm run audit:redirects` (expect 48 redirects, 83 unmapped)
+5. [ ] Build the migration script. Review its draft `manifest.json` with the user before writing content.
+6. [ ] Specs still missing: blog/page rendering, OG images, `llms.txt`, contact form, homepage
 
 ---
 
