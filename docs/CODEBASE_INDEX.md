@@ -37,6 +37,11 @@ newsite/
 - `faqs.ts`: `cityServiceFaqs(city, service)`, `cityFaqs(city)` (placeholder prices)
 - `redirects.ts`: `legacyRedirects()` builds 301s from city `legacy` fields
 
+## Scripts (`newsite/scripts/`)
+- `audit-redirects.ts`: compares mirror pages to `legacyRedirects()`. Run `npm run audit:redirects` (`--json`, `--strict`). Exit 1 on error.
+- `audit/new-routes.json`: extra new-site routes (add as pages ship)
+- `audit/ignore.json`: mirror paths intentionally dropped, with reasons
+
 ## Components (`newsite/components/`)
 - `layout/`: `Header`, `Footer`, `MobileCallBar`
 - `sections/`: `Breadcrumbs`, `FaqSection`, `ReviewsStrip` (renders nothing when empty)
@@ -46,6 +51,7 @@ newsite/
 
 ## Dependencies
 - `next@16.5.1`, `react@19.3.1`, `tailwindcss@4.3.3`
+- Dev: `tsx` (runs scripts).
 - No schema or form libraries yet. Resend is called with `fetch`.
 
 ## Not built yet
@@ -56,3 +62,5 @@ Open Graph images, `llms.txt`, blog and knowledge pages, service hub pages, abou
 **Session 1 (Dec 12):** Created initial structure and docs.
 
 **Session 2 (Dec 12):** Scaffolded `newsite/`. Built data model, schema lib, home, city and city x service templates, lead API, sitemap, robots, redirects. Spec `ssg-isr-strategy.spec.md` updated to the App Router and Cache Components design.
+
+**Session 3 (Dec 12):** Verified build (70 static pages, clean). Wrote `redirect-audit.spec.md` and built `scripts/audit-redirects.ts`. Result: 48 redirects, all sources exist in mirror, 83 mirror URLs unmapped (pages not built yet).

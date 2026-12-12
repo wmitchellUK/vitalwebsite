@@ -1,0 +1,4 @@
+{ "ignore": [
+  { "pattern": "*/feed", "reason": "WordPress RSS feed per post; not carried over" },
+  { "pattern": "category/*/page/*", "reason": "Archive pagination; not carried over" }
+] }
