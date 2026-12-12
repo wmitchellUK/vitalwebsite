@@ -23,7 +23,7 @@ newsite/
 ## Routes (`newsite/app/`)
 - `layout.tsx`: fonts (Figtree, League Spartan), sitewide LocalBusiness JSON-LD, Header, Footer, MobileCallBar. `title.template` is `%s`.
 - `page.tsx`: home. JSON-LD `WebSite` + `FAQPage` (`homeFaqs()`), FAQ section, call button beside the lead form.
-- `opengraph-image.tsx`, `cities/[city]/opengraph-image.tsx`, `cities/[city]/[service]/opengraph-image.tsx`: generated 1200x630 share cards via `ogCard()`. Rendered on request (ƒ). Pages that set `openGraph.images` (MDX content) override them.
+- `opengraph-image.tsx`, `cities/[city]/opengraph-image.tsx`, `cities/[city]/[service]/opengraph-image.tsx`: generated 1200x630 share cards via `ogCard()`. Prerendered at build (city routes export `generateStaticParams`). League Spartan Bold from `lib/fonts/`. Pages that set `openGraph.images` (MDX content) override them.
 - `[slug]/page.tsx`: all migrated content (blog and page) at the root path. `generateStaticParams` from the loader, `generateMetadata` (canonical, OG, Twitter, `noindex`), JSON-LD (`BlogPosting` or `WebPage`/`AboutPage`/`ContactPage`, `BreadcrumbList`, `FAQPage` when frontmatter has `faqs`).
 - `blog/page.tsx`: blog index page 1. `blog/page/[n]/page.tsx`: pages 2..N (12 per page).
 - `not-found/page.tsx`: target of the `proxy.ts` rewrite; calls `notFound()`.
@@ -101,3 +101,5 @@ Per-post generated OG images (MDX content uses frontmatter image or the default 
 **Session 7 (Dec 12):** `llms-txt-ai-crawlers.spec.md`: `/llms.txt` route (121 links, all known routes), named AI-crawler groups in `robots.txt`, `llms.txt` added to `RESERVED_SLUGS`.
 
 **Session 7, part 2 (Dec 12):** SEO rewrite Phase 0. `scripts/seo-lint.ts` (`npm run seo:lint`, runs `check:links` first): spec lint rules via remark AST, near-duplicate check (5-word shingles, Jaccard >= 60%), MDX vs mirror word-count gaps. Writes `content/seo/lint-report.md`; baseline in `content/seo/lint-baseline-2026-12-12.md`. Exits 1 only for errors in files marked `"rewritten": true` in `scripts/migrate/manifest.json`. `migrate-content.ts` skips rewritten entries unless `--force-rewritten` (even with `--force`).
+
+**Session 7, part 4 (Dec 12):** `social-cards.spec.md`. OG cards prerendered (sync logo read in `lib/og.tsx`, `generateStaticParams` on city routes); League Spartan 700 `.woff` + OFL in `newsite/lib/fonts/`. Build: 199 static pages.

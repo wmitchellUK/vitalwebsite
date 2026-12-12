@@ -35,13 +35,15 @@
 
 **Done (session 7, part 3):** fixed heading skips in 41 files (53 headings renumbered, mostly FAQ H4 to H3; marked `edited` in the manifest). seo:lint now 124 errors, 60 warnings, 0 heading skips. Content error spotted, not fixed: the FAQ heading in `battery-backup-in-kenwood-how-to-keep-your-home-powered-through-psps-season` says "House Generator in San Rafael" on a Kenwood battery post; leave for the Phase 3 rewrite. `/api/revalidate` deliberately not built: nothing is cached yet; build it with the reviews fetch.
 
+**Done (session 7, part 4):** `docs/features/social-cards.spec.md`. All 49 share cards are now prerendered at build (were rendered per request): the async logo read blocked prerendering under Cache Components, and the city routes lacked `generateStaticParams`. Card text is League Spartan Bold (`newsite/lib/fonts/`, OFL). Build: 199 static pages.
+
 **Next (start here):**
 1. Add the 2 missing agency sites to the comparison once the owner sends the URLs: San Antonio Protection (an Angi listing gives sanantonioprotection.com, unconfirmed) and any "others".
-2. DONE (session 6): homepage gaps fixed. Generated 1200x630 share cards (`lib/og.tsx`, `app/opengraph-image.tsx`, city and city x service `opengraph-image.tsx`), `DEFAULT_OG_IMAGE` now `/opengraph-image` (was the 459x79 logo), `WebSite` + `FAQPage` JSON-LD and FAQ section on home (`homeFaqs()`, no prices), call button by the form, `proxy.ts` matcher skips OG image routes (they 404'd otherwise). Re-measured: new homepage 100 (98/100/100), LCP 1.8 s, FAQ yes, share image yes, 8 schema types, 5 tel links. Dashboard data updated; copy in `docs/comparison/site-comparison-2026-12-12-homepage-fixes.json`. Still open: review stars (needs real reviews); OG image routes render per request, not at build (Cache Components); OG card text is regular weight (no bold font loaded). `business.logo` now points at `/logo-square.png` (512x512, made from `logo.png`). The old WordPress `Lotus-Logo-Local-Power.jpg` was not in the mirror; swap in an original square logo if the owner has one.
+2. DONE (session 6): homepage gaps fixed. Generated 1200x630 share cards (`lib/og.tsx`, `app/opengraph-image.tsx`, city and city x service `opengraph-image.tsx`), `DEFAULT_OG_IMAGE` now `/opengraph-image` (was the 459x79 logo), `WebSite` + `FAQPage` JSON-LD and FAQ section on home (`homeFaqs()`, no prices), call button by the form, `proxy.ts` matcher skips OG image routes (they 404'd otherwise). Re-measured: new homepage 100 (98/100/100), LCP 1.8 s, FAQ yes, share image yes, 8 schema types, 5 tel links. Dashboard data updated; copy in `docs/comparison/site-comparison-2026-12-12-homepage-fixes.json`. Still open: review stars (needs real reviews). (OG prerendering and bold card text fixed in session 7.) `business.logo` now points at `/logo-square.png` (512x512, made from `logo.png`). The old WordPress `Lotus-Logo-Local-Power.jpg` was not in the mirror; swap in an original square logo if the owner has one.
 3. Carried over from session 5:
    - After the first deploy, run the Schema Markup Validator and Rich Results Test on 1 post and 1 page. Re-run the comparison against the deployed URL at the same time.
    - SEO rewrite Phase 1 (`keywords.json` with the owner) needs the Search Console export.
-   - Specs still to write: OG images, homepage, social cards. `/api/revalidate` waits for the reviews fetch. (`llms.txt` + AI-crawler rules done in session 7.)
+   - Specs still to write: homepage. `/api/revalidate` waits for the reviews fetch. (`llms.txt` + AI-crawler rules done in session 7.)
 
 **Blockers / needs from the owner:**
 - Agency site URLs: San Antonio Protection, plus any others.
@@ -51,7 +53,7 @@
 - Optional: an original square logo file, to replace the generated `public/logo-square.png`.
 - Check that the Termageddon subscription will stay active for the new site.
 
-Push status: `main` was pushed to `origin/main` on Dec 12 (up to the session 7 heading-fix commit).
+Push status: `main` was pushed to `origin/main` on Dec 12 (up to `da6216a`). The social-cards commit after it is not pushed.
 
 ---
 
