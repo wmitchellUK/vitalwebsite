@@ -35,6 +35,18 @@ export function localBusiness() {
   };
 }
 
+export function websiteSchema() {
+  return {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": `${b.url}/#website`,
+    name: b.name,
+    url: b.url,
+    inLanguage: "en-US",
+    publisher: { "@id": orgId },
+  };
+}
+
 export function serviceSchema(city: City, s: Service, path: string) {
   return {
     "@context": "https://schema.org",

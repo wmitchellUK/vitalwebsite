@@ -14,5 +14,6 @@ export function proxy(request: NextRequest) {
 
 export const config = {
   // Page-like paths only: skip API, Next internals, metadata routes and files with an extension.
-  matcher: ["/((?!api/|_next/|.*\\.[a-z0-9]+$).*)"],
+  // Generated Open Graph images (/opengraph-image, /cities/x/opengraph-image) have no extension, so skip them by name.
+  matcher: ["/((?!api/|_next/|.*\\.[a-z0-9]+$|(?:.*/)?(?:opengraph|twitter)-image).*)"],
 };

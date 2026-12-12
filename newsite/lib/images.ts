@@ -18,7 +18,8 @@ export function localImageSize(src: string): { width: number; height: number } |
   return r;
 }
 
-export const DEFAULT_OG_IMAGE = "/logo.png";
+// Generated 1200x630 card from app/opengraph-image.tsx. logo.png (459x79) is too small for share previews.
+export const DEFAULT_OG_IMAGE = "/opengraph-image";
 
 /** Frontmatter image if it exists in public/, else the site default (with a build warning). */
 export function ogImage(image: string | undefined, where: string): string {

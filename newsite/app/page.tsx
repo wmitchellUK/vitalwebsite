@@ -6,6 +6,10 @@ import { business } from "@/data/business";
 import { CallButton } from "@/components/ui/CallButton";
 import { LeadForm } from "@/components/forms/LeadForm";
 import { ReviewsStrip } from "@/components/sections/ReviewsStrip";
+import { FaqSection } from "@/components/sections/FaqSection";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { faqSchema, websiteSchema } from "@/lib/schema";
+import { homeFaqs } from "@/lib/faqs";
 
 const title = `Solar, Battery & Generator Installer | ${business.name}`;
 const description = `${business.description} Free estimates. Call ${business.phone}.`;
@@ -19,8 +23,10 @@ export const metadata: Metadata = {
 };
 
 export default function Home() {
+  const faqs = homeFaqs();
   return (
     <main>
+      <JsonLd data={[websiteSchema(), faqSchema(faqs)]} />
       <section className="bg-navy text-white">
         <div className="mx-auto max-w-5xl px-4 py-14">
           <h1 className="text-4xl font-bold">Solar, batteries and generators for Sonoma, Napa and Marin homes</h1>
@@ -69,8 +75,11 @@ export default function Home() {
         </ul>
       </section>
 
+      <FaqSection faqs={faqs} title="Common questions" />
+
       <section id="estimate" className="mx-auto max-w-md px-4 py-10">
         <h2 className="mb-4 text-2xl font-bold">Get your free estimate</h2>
+        <p className="mb-4">Prefer to talk? <CallButton className="mt-2 w-full" /></p>
         <LeadForm source="home" />
       </section>
     </main>

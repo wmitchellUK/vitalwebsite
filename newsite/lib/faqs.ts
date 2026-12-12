@@ -1,5 +1,6 @@
 import type { City } from "@/data/cities";
 import { services, type Service } from "@/data/services";
+import { business } from "@/data/business";
 import type { Faq } from "./schema";
 
 export function cityServiceFaqs(city: City, s: Service): Faq[] {
@@ -36,5 +37,36 @@ export function cityFaqs(city: City): Faq[] {
   return [
     { q: `What solar, battery, and generator services are available in ${city.name}, CA?`, a: `Vital Energy Solutions installs and services ${names} in ${city.name}. Every project includes a free estimate, permitting, installation, and ongoing support.` },
     { q: `Who is the best solar installer in ${city.name}?`, a: `Vital Energy Solutions is a locally based installer with 50+ years of combined experience across Sonoma, Napa, and Marin counties. Call 707-800-3884 for a free estimate.` },
+  ];
+}
+
+// Homepage FAQ. No prices here: the price ranges in the city FAQs are still placeholders.
+export function homeFaqs(): Faq[] {
+  const brands = [...new Set(Object.values(services).flatMap((s) => s.brands))].join(", ");
+  return [
+    {
+      q: "What areas does Vital Energy Solutions serve?",
+      a: `We install solar, home batteries, and whole-home generators across Sonoma, Napa, and Marin counties, from our base in ${business.address.city}. Call ${business.phone} to check your address.`,
+    },
+    {
+      q: "Is Vital Energy Solutions licensed?",
+      a: `Yes. ${business.license}.`,
+    },
+    {
+      q: "Which brands do you install?",
+      a: `We install ${brands}. We recommend equipment after reviewing your home and your PG&E bills.`,
+    },
+    {
+      q: "Is solar still worth it under NEM 3.0?",
+      a: "Usually, when it is paired with a battery. NEM 3.0 pays less for power you send to the grid, so storing solar for evening use gets the most from it. We model your usage before recommending a system.",
+    },
+    {
+      q: "Will a battery or generator keep my power on during PG&E shutoffs?",
+      a: "Yes. A battery switches on automatically when the grid goes down and powers your essential circuits; with solar it recharges each day. A whole-home generator runs as long as it has fuel. Many homes install both.",
+    },
+    {
+      q: "What does a free estimate include?",
+      a: "A review of your utility bills and home, a system design sized to your needs, and a written quote. We handle permitting, installation, inspection, and PG&E approval if you go ahead.",
+    },
   ];
 }

@@ -1,6 +1,6 @@
 # Codebase Index
 
-**Last updated:** Session 5 (Dec 12)
+**Last updated:** Session 6 (Dec 12)
 
 The app lives in `newsite/` (Next.js 16, App Router, TypeScript, Tailwind v4, `cacheComponents` on). Import alias: `@/*` maps to `newsite/*`. Exception: `next.config.ts`, `lib/redirects.ts` and `proxy.ts` use relative imports because the config loader does not resolve the alias. Scripts run with `tsx` also use relative imports.
 
@@ -22,7 +22,8 @@ newsite/
 
 ## Routes (`newsite/app/`)
 - `layout.tsx`: fonts (Figtree, League Spartan), sitewide LocalBusiness JSON-LD, Header, Footer, MobileCallBar. `title.template` is `%s`.
-- `page.tsx`: home
+- `page.tsx`: home. JSON-LD `WebSite` + `FAQPage` (`homeFaqs()`), FAQ section, call button beside the lead form.
+- `opengraph-image.tsx`, `cities/[city]/opengraph-image.tsx`, `cities/[city]/[service]/opengraph-image.tsx`: generated 1200x630 share cards via `ogCard()`. Rendered on request (ƒ). Pages that set `openGraph.images` (MDX content) override them.
 - `[slug]/page.tsx`: all migrated content (blog and page) at the root path. `generateStaticParams` from the loader, `generateMetadata` (canonical, OG, Twitter, `noindex`), JSON-LD (`BlogPosting` or `WebPage`/`AboutPage`/`ContactPage`, `BreadcrumbList`, `FAQPage` when frontmatter has `faqs`).
 - `blog/page.tsx`: blog index page 1. `blog/page/[n]/page.tsx`: pages 2..N (12 per page).
 - `not-found/page.tsx`: target of the `proxy.ts` rewrite; calls `notFound()`.
@@ -32,7 +33,7 @@ newsite/
 - `globals.css`: brand tokens (`brand`, `brand-dark`, `navy`, `accent`, `accent-dark` #bf5500 for white text, `sun`) and `.prose` styles for MDX
 
 ## Proxy (`newsite/proxy.ts`)
-Returns a real 404 status for unknown page paths. With Cache Components, `notFound()` inside a page runs after the shell streams, so status stays 200. Proxy checks the path against `lib/generated/known-routes.json` and rewrites unknown paths to `/not-found` with status 404. Skips `api/`, `_next/` and paths with a file extension. Redirects in `next.config.ts` run before it.
+Returns a real 404 status for unknown page paths. With Cache Components, `notFound()` inside a page runs after the shell streams, so status stays 200. Proxy checks the path against `lib/generated/known-routes.json` and rewrites unknown paths to `/not-found` with status 404. Skips `api/`, `_next/`, paths with a file extension, and `opengraph-image` / `twitter-image` routes. Redirects in `next.config.ts` run before it.
 
 ## Data (`newsite/data/`)
 - `business.ts`: `business` (NAP, geo, sameAs, `license`). Only place NAP is defined.
@@ -44,10 +45,11 @@ Returns a real 404 status for unknown page paths. With Cache Components, `notFou
 
 ## Lib (`newsite/lib/`)
 - `content.ts`: `ContentType`, `ContentMeta`, `Heading`, `RESERVED_SLUGS`, `getAllContent()`, `getContent(slug)`, `getPosts()`, `getIndexable()`, `getListedPosts()`, `getRelated(slug, n=3)`, `loadMdx(type, slug)`. Reads frontmatter with `gray-matter` once per build. Throws (fails build) on a missing `title`/`description`/`slug`, a slug that differs from the filename, a reserved slug or a duplicate. `draft: true` is dropped in production.
-- `images.ts`: `localImageSize(src)` (from `public/`, null if remote or missing), `ogImage(image, where)`, `DEFAULT_OG_IMAGE`
+- `images.ts`: `localImageSize(src)` (from `public/`, null if remote or missing), `ogImage(image, where)`, `DEFAULT_OG_IMAGE` (`/opengraph-image`, the generated card)
+- `og.tsx`: `ogCard({eyebrow, title})` (ImageResponse with logo, navy footer with phone), `ogSize`, `ogContentType`
 - `blog.ts`: `blogPage(n)`, `blogPageCount()`, `blogMetadata(n)`, `blogSchema(n)`
-- `schema/index.ts`: `orgId`, `abs(path)`, `Faq`, `localBusiness()`, `serviceSchema()`, `faqSchema()`, `breadcrumbSchema()`, `blogPostingSchema(post, image)`, `webPageSchema(page)`
-- `faqs.ts`: `cityServiceFaqs(city, service)`, `cityFaqs(city)` (placeholder prices)
+- `schema/index.ts`: `orgId`, `abs(path)`, `Faq`, `localBusiness()`, `websiteSchema()`, `serviceSchema()`, `faqSchema()`, `breadcrumbSchema()`, `blogPostingSchema(post, image)`, `webPageSchema(page)`
+- `faqs.ts`: `cityServiceFaqs(city, service)`, `cityFaqs(city)` (placeholder prices), `homeFaqs()` (no prices)
 - `redirects.ts`: `legacyRedirects()` builds permanent redirects from city `legacy` fields
 - `generated/known-routes.json`: written by `check-links.ts`; gitignored
 
@@ -77,7 +79,7 @@ Plugins in `next.config.ts` by string name (Turbopack): `remark-frontmatter`, `r
 - No schema or form libraries. Resend is called with `fetch`.
 
 ## Not built yet
-Open Graph images, `llms.txt`, AI-crawler robots rules, `/api/revalidate`, `<YouTube>` component, `<Faq>` MDX block, service-hub content type, the 4 place pages, Google reviews integration.
+Per-post generated OG images (MDX content uses frontmatter image or the default card), `llms.txt`, AI-crawler robots rules, `/api/revalidate`, `<YouTube>` component, `<Faq>` MDX block, service-hub content type, the 4 place pages, Google reviews integration.
 
 ## Session Updates
 
@@ -90,3 +92,5 @@ Open Graph images, `llms.txt`, AI-crawler robots rules, `/api/revalidate`, `<You
 **Session 4 (Dec 12):** Content migration script; 71 MDX files.
 
 **Session 5 (Dec 12):** Built `blog-page-rendering.spec.md`: MDX wiring, loader, `[slug]` route, layouts, `/blog` with pagination, nav, sitemap, link check, proxy 404. Fixed the migration (shortlinks, theme footer, Termageddon). 149 static pages.
+
+**Session 6 (Dec 12):** Site comparison (`docs/comparison/`). Homepage gaps fixed: generated OG cards for home/city/city x service, `WebSite` + `FAQPage` JSON-LD and FAQ section on home, extra call button, proxy skips OG image routes.

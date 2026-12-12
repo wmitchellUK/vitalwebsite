@@ -31,7 +31,7 @@
 
 **Next (start here):**
 1. Add the 2 missing agency sites to the comparison once the owner sends the URLs: San Antonio Protection (an Angi listing gives sanantonioprotection.com, unconfirmed) and any "others".
-2. Fix the homepage gaps above. They are cheap: `og:image` on home and city pages (fits the unwritten OG images / social cards spec), plus `WebSite`, `Organization` and opening hours JSON-LD on home. Consider a homepage FAQ block.
+2. DONE (session 6): homepage gaps fixed. Generated 1200x630 share cards (`lib/og.tsx`, `app/opengraph-image.tsx`, city and city x service `opengraph-image.tsx`), `DEFAULT_OG_IMAGE` now `/opengraph-image` (was the 459x79 logo), `WebSite` + `FAQPage` JSON-LD and FAQ section on home (`homeFaqs()`, no prices), call button by the form, `proxy.ts` matcher skips OG image routes (they 404'd otherwise). Re-measured: new homepage 100 (98/100/100), LCP 1.8 s, FAQ yes, share image yes, 8 schema types, 5 tel links. Dashboard data updated; copy in `docs/comparison/site-comparison-2026-12-12-homepage-fixes.json`. Still open: review stars (needs real reviews); OG image routes render per request, not at build (Cache Components); OG card text is regular weight (no bold font loaded); `business.logo` in schema still points at the old WordPress URL and will break at cutover.
 3. Carried over from session 5:
    - After the first deploy, run the Schema Markup Validator and Rich Results Test on 1 post and 1 page. Re-run the comparison against the deployed URL at the same time.
    - `docs/features/content-seo-rewrite.spec.md`: the lint baseline, and the `"rewritten": true` manifest flag BEFORE any content edit.
