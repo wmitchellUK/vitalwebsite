@@ -15,10 +15,11 @@
 - Share cards: all 49 prerendered at build, League Spartan Bold (`docs/features/social-cards.spec.md`).
 - Vercel: project, GitHub connection, Root Directory `newsite`, `noindex` on every non-real host.
 
-**Next (pick one):**
-1. Run validators against https://vital-energy-solar.vercel.app (public, reachable now): Rich Results Test + Schema Markup Validator on 1 post, 1 page, 1 city x service page; Facebook Sharing Debugger + LinkedIn Post Inspector on home and a city page. Re-run the comparison (`docs/comparison/`) against the deployed URL. Expect the Lighthouse SEO audit "blocked from indexing" there; that is the intended `noindex`.
-2. Draft internal links for the 28 orphan pages and 20 blog posts without a service/city link (seo:lint `orphan`, `no-money-link`). Owner reviews before merge. Mark each file `"edited": true` in the manifest BEFORE editing.
-3. Homepage spec (documentation only, low value).
+**TODO (owner deferred on Dec 12; do not start until the owner asks):**
+- [ ] Testing on the deployed URL https://vital-energy-solar.vercel.app: Rich Results Test + Schema Markup Validator on 1 post, 1 page, 1 city x service page; Facebook Sharing Debugger + LinkedIn Post Inspector on home and a city page; re-run the comparison (`docs/comparison/`) against the deployed URL (add a `NEW_URL` override to `run.sh` first). Expect the Lighthouse SEO audit "blocked from indexing" there; that is the intended `noindex`.
+- [ ] Internal links: 28 orphan pages and 20 blog posts without a service/city link (seo:lint `orphan`, `no-money-link`). Do it on a branch (Vercel preview for owner review). Mark each file `"edited": true` in the manifest BEFORE editing.
+
+**Next:** nothing unblocked is queued. Ask the owner what to do next, or work through the Blockers below as answers arrive. (Homepage spec is still unwritten; documentation only, low value.)
 
 **Blockers / needs from the owner:**
 - Agency site URLs for the comparison: San Antonio Protection (sanantonioprotection.com, unconfirmed) and any others.
@@ -81,7 +82,7 @@
 2. [ ] `cd newsite && npm install && npm run build` (expect 199 static pages, 4 deferred-link warnings)
 3. [ ] `vercel whoami` should print `vital-3229`; `/mcp` sign-in to `vercel` if not done
 4. [ ] Ask the owner for anything in Blockers
-5. [ ] Start with Next item 1 (validators on the deployed URL)
+5. [ ] Ask the owner what to do next (see TODO and Blockers)
 
 ---
 
