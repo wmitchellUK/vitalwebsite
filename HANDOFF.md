@@ -26,8 +26,8 @@
 - `RESEND_API_KEY` and `LEAD_FROM_EMAIL`, set as Vercel env vars. Until then the lead form fails on Vercel.
 - Search Console export (12 months, clicks/impressions per URL) before SEO rewrite Phase 1.
 - Termageddon subscription stays active (privacy and terms pages load their text from it).
+- Optional: vector (SVG) logo files from whoever designed the logo. None exist on the old site; the PNGs are sharp at current sizes.
 - Vercel: enable 2FA on account `vital-3229`; upgrade to Pro before the real domain (Hobby is non-commercial).
-- Optional: an original square logo to replace the generated `newsite/public/logo-square.png`.
 
 ---
 

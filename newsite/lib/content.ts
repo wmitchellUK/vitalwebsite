@@ -15,7 +15,7 @@ export interface ContentMeta {
 }
 
 // Top-level routes that a content slug must not shadow.
-export const RESERVED_SLUGS = ["cities", "api", "blog", "sitemap.xml", "robots.txt", "llms.txt", "icon.png"];
+export const RESERVED_SLUGS = ["cities", "api", "blog", "sitemap.xml", "robots.txt", "llms.txt", "icon.png", "apple-icon.png"];
 const ROOT = join(process.cwd(), "content");
 const FOLDER: Record<ContentType, string> = { blog: "blog", page: "pages" };
 

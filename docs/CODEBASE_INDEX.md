@@ -107,3 +107,5 @@ Per-post generated OG images (MDX content uses frontmatter image or the default 
 **Session 7, part 5 (Dec 12):** Vercel project `vital-energy-solar` (account `vital-3229`), root `newsite/`, CLI deploys only, always `--environment preview`. `check-links.ts` `DEFERRED` list so the Vercel (CI) build passes.
 
 **Session 7, part 6 (Dec 12):** GitHub connected to Vercel (push to `main` = production deploy). Root Directory `newsite`. `next.config.ts` `headers()`: `X-Robots-Tag: noindex` unless host is the real domain (built from `business.url`). Root `.gitignore` and `.vercelignore` added; CLI deploys from repo root.
+
+**Session 7, part 7 (Dec 12):** Real logos fetched from the live site (owner asked): `public/logo-square.png` now 512x512 from `Lotus-Logo-Local-Power.jpg`; `app/apple-icon.png` (180x180, the old site's apple-touch-icon). Originals (1000 px JPGs, 160 px mark) in `docs/brand/`. No vector source exists.
