@@ -18,7 +18,7 @@ Each article costs real effort. Reusing it on social multiplies reach and sends 
 A published article or project slug. It uses only the fields in the content model (`title`, `directAnswer`, `keyTakeaways`, `faqs`, `image`, `sources`, `cta`).
 
 ### Output
-- `npm run social:drafts -- <slug>` writes `content/social/<slug>/<platform>.md`, each with: text within platform limits, link `https://www.vitalenergysolar.com/<path>?utm_source=<platform>&utm_medium=social&utm_campaign=<slug>`, suggested image (the article OG card), `status: draft`, `approvedBy:` (empty)
+- `npm run social:drafts -- <slug>` writes `content/social/<slug>/<platform>.md`, each with: text within platform limits, link built from `business.url` (`https://vitalenergysolar.com`) as `<business.url>/<path>?utm_source=<platform>&utm_medium=social&utm_campaign=<slug>`, suggested image (the article OG card), `status: draft`, `approvedBy:` (empty)
 - Platform rules in `data/social/platforms.ts`: max length, hashtags allowed, link placement (Instagram: no clickable link, "link in bio")
 - Email blurb plus video script (60 to 90 s; hook, 3 points, CTA)
 

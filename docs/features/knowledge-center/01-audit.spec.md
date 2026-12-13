@@ -27,10 +27,10 @@ It stops rework. Later specs need to know what to reuse, which existing posts ma
 `docs/features/knowledge-center/AUDIT.md` with these sections:
 
 1. **Reusable inventory:** components, lib functions, scripts. Each is marked reuse / extend / replace.
-2. **Content inventory:** all 71 MDX files in one table: slug, type, word count, proposed KC category, proposed content type, action (keep / rewrite / merge / noindex), lint errors. It covers 51 posts and 20 pages.
+2. **Content inventory:** all 71 MDX files in one table: slug, type, word count, proposed KC category, proposed `articleType`, action (keep / upgrade in place / merge into X / noindex), lint errors. It covers 51 posts and 20 pages. Articles stay at root URLs (README, decision 1), so the action column is the plan for spec 08.
 3. **Duplication and cannibalization:** pairs and clusters (Santa Rosa and Kenwood posts, the 2 installation FAQs, commercial and residential battery storage).
-4. **Gaps against the brief's topic list:** brief section 3 questions, each marked covered / partial / missing, with the covering slug.
-5. **Technical SEO and schema gaps:** what exists against brief section 8.
+4. **Gaps against the brief's topic list:** brief section 3 questions, each marked covered / partial / missing, with the covering slug. This decides upgrade in place or a new article (spec 08), and proposes batch 1.
+5. **Technical SEO and schema gaps:** what exists against brief section 8. Also any current breach of the brief's rules, such as the placeholder prices in `lib/faqs.ts` (README, "known conflict").
 6. **Internal linking:** orphans, posts with no money link, average inbound links (from seo:lint).
 7. **Reference site review (bleuwave.com, americanroofingnow.com, datacram.com):** for each, the information architecture, content types, article anatomy, trust signals, CTAs and lead capture, and schema (from the page's JSON-LD). Then a short adopt / avoid list for all three. No copying of text or design.
 8. **Constraints:** Next 16 gotchas (from `HANDOFF.md`), no-JS requirement, Hobby plan limits, Termageddon.
@@ -62,7 +62,7 @@ It stops rework. Later specs need to know what to reuse, which existing posts ma
 
 1. Live site: not fetched. Use the mirror only (owner, Dec 12).
 2. Reference sites: bleuwave.com, americanroofingnow.com, datacram.com (owner, Dec 12).
-3. `newsite/` is in scope as the implementation base (owner asked; recommendation accepted pending confirmation).
+3. `newsite/` is in scope as the implementation base (owner approved, Dec 12).
 
 ---
 

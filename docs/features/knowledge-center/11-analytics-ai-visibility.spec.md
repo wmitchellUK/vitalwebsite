@@ -35,9 +35,9 @@ It proves whether the KC grows leads and shows which topics to do next. AI visib
 
 ## Acceptance Criteria
 
-- [ ] Analytics loads on production only; Lighthouse Performance on home does not drop more than 2 points
+- [ ] Analytics loads only when `VERCEL_ENV === "production"`; Lighthouse Performance on home does not drop more than 2 points
 - [ ] Events fire on a preview with debug on
-- [ ] AI referrer classification unit-tested
+- [ ] AI referrer classification covered by `npm test`
 - [ ] Questions file and the empty log format exist; a README explains how to collect a sample
 - [ ] No fabricated numbers in any report or doc
 
