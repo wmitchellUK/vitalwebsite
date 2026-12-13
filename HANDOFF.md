@@ -6,7 +6,7 @@
 
 ## Summary (30-second read)
 
-**State:** `newsite/` (Next 16.5) is feature-complete for MVP and DEPLOYED to Vercel production at https://vital-energy-solar.vercel.app (public, `noindex`, no custom domain). Every push to `main` redeploys. 199 static pages. Session 8 was docs only: 2 local commits on `main` (`833f2fd`, `40fa789`) are NOT pushed. A push redeploys production with no app change, so it is safe, but ask first.
+**State:** `newsite/` (Next 16.5) is feature-complete for MVP and DEPLOYED to Vercel production at https://vital-energy-solar.vercel.app (public, `noindex`, no custom domain). Every push to `main` redeploys. 199 static pages. Session 8 was docs only. All of it is pushed (owner approved); `main` = `origin/main`.
 
 **Done (session 8): Knowledge Center program, spec phase.**
 - The owner's brief "Authoritative Content, SEO & AI Search Optimization" is split into 12 draft specs in `docs/features/knowledge-center/`. `README.md` there has the build order, dependencies, overlap with existing specs, shared rules (no fabrication, real review only, no new infra, branches and previews), and the collected owner questions.
@@ -97,7 +97,6 @@ The internal-links TODO above is proposed to fold into KC spec 04 (relationships
 3. [ ] `cd newsite && npm install && npm run build` (expect 199 static pages, 4 deferred-link warnings)
 4. [ ] `vercel whoami` should print `vital-3229`; `/mcp` sign-in to `vercel` if not done
 5. [ ] Ask the owner for anything in Blockers
-6. [ ] Push the session 8 docs commits when the owner agrees (push = production redeploy)
 
 ---
 
