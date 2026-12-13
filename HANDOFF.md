@@ -1,12 +1,20 @@
 # Session Handoff
 
-**Session:** 7 (Dec 12, 2026)
+**Session:** 8 (Dec 12, 2026)
 
 ---
 
 ## Summary (30-second read)
 
-**State:** `newsite/` (Next 16.5) is feature-complete for MVP and DEPLOYED to Vercel production at https://vital-energy-solar.vercel.app (public, `noindex`, no custom domain). Every push to `main` redeploys. 199 static pages. `main` = `origin/main`, working tree clean.
+**State:** `newsite/` (Next 16.5) is feature-complete for MVP and DEPLOYED to Vercel production at https://vital-energy-solar.vercel.app (public, `noindex`, no custom domain). Every push to `main` redeploys. 199 static pages. Session 8 was docs only: 2 local commits on `main` (`833f2fd`, `40fa789`) are NOT pushed. A push redeploys production with no app change, so it is safe, but ask first.
+
+**Done (session 8): Knowledge Center program, spec phase.**
+- The owner's brief "Authoritative Content, SEO & AI Search Optimization" is split into 12 draft specs in `docs/features/knowledge-center/`. `README.md` there has the build order, dependencies, overlap with existing specs, shared rules (no fabrication, real review only, no new infra, branches and previews), and the collected owner questions.
+- The workflow agreed with the owner: go through each spec, close its open questions, mark it `Spec complete`, then build it.
+- **Spec 01 (Audit) is COMPLETE.** Decisions: use the mirror only, never the live site. Reference sites are bleuwave.com, americanroofingnow.com and datacram.com (a few pages each, read-only, no copying). `newsite/` is in scope as the base the KC is built on; recommended to the owner, not yet confirmed. The owner said "datacram.com itself": unclear whether it is their own company. It is treated as a reference site; confirm.
+- Specs 02 to 12: DRAFT, each with its open questions at the bottom.
+
+**Next (session 9):** the owner chooses: (a) run the audit, which writes `docs/features/knowledge-center/AUDIT.md` per spec 01, or (b) go through spec 02 (content model) first. Recommendation: (a). The audit feeds the categories and inventory for 02 and 08. Spec 02 open questions to raise: URL `/knowledge-center/<slug>` (recommended), zod or hand-rolled validation, future CMS, whether blog posts move later.
 
 **Done (session 7):**
 - `/llms.txt` + named AI-crawler groups in `robots.txt` (`docs/features/llms-txt-ai-crawlers.spec.md`). Owner allows training crawlers (`allowTraining = true` in `newsite/data/ai-crawlers.ts`).
@@ -19,7 +27,7 @@
 - [ ] Testing on the deployed URL https://vital-energy-solar.vercel.app: Rich Results Test + Schema Markup Validator on 1 post, 1 page, 1 city x service page; Facebook Sharing Debugger + LinkedIn Post Inspector on home and a city page; re-run the comparison (`docs/comparison/`) against the deployed URL (add a `NEW_URL` override to `run.sh` first). Expect the Lighthouse SEO audit "blocked from indexing" there; that is the intended `noindex`.
 - [ ] Internal links: 28 orphan pages and 20 blog posts without a service/city link (seo:lint `orphan`, `no-money-link`). Do it on a branch (Vercel preview for owner review). Mark each file `"edited": true` in the manifest BEFORE editing.
 
-**Next:** nothing unblocked is queued. Ask the owner what to do next, or work through the Blockers below as answers arrive. (Homepage spec is still unwritten; documentation only, low value.)
+The internal-links TODO above is proposed to fold into KC spec 04 (relationships), which would tag the old posts and let the graph link them. The owner has not decided.
 
 **Blockers / needs from the owner:**
 - Agency site URLs for the comparison: San Antonio Protection (sanantonioprotection.com, unconfirmed) and any others.
@@ -29,8 +37,14 @@
 - Termageddon subscription stays active (privacy and terms pages load their text from it).
 - Optional: vector (SVG) logo files from whoever designed the logo. None exist on the old site; the PNGs are sharp at current sizes.
 - Vercel: enable 2FA on account `vital-3229`; upgrade to Pro before the real domain (Hobby is non-commercial).
+- KC program (full list in `docs/features/knowledge-center/README.md`): real authors and reviewers with credentials, an analytics tool (none installed), a CRM (none; email only), where project data lives, sign-off of the cornerstone topics, and templates vs an LLM for social drafts.
 
 ---
+
+## Files Changed (session 8)
+
+- `docs/features/knowledge-center/README.md` and `01-audit.spec.md` to `12-social-reuse.spec.md` (new)
+- `HANDOFF.md`
 
 ## Files Changed (session 7)
 
@@ -78,11 +92,12 @@
 
 ## Next Session Checklist
 
-1. [ ] Read this handoff
-2. [ ] `cd newsite && npm install && npm run build` (expect 199 static pages, 4 deferred-link warnings)
-3. [ ] `vercel whoami` should print `vital-3229`; `/mcp` sign-in to `vercel` if not done
-4. [ ] Ask the owner for anything in Blockers
-5. [ ] Ask the owner what to do next (see TODO and Blockers)
+1. [ ] Read this handoff, then `docs/features/knowledge-center/README.md` and the spec being worked
+2. [ ] Ask the owner: run the audit (spec 01) or go through spec 02 first? Also confirm what "datacram.com itself" means.
+3. [ ] `cd newsite && npm install && npm run build` (expect 199 static pages, 4 deferred-link warnings)
+4. [ ] `vercel whoami` should print `vital-3229`; `/mcp` sign-in to `vercel` if not done
+5. [ ] Ask the owner for anything in Blockers
+6. [ ] Push the session 8 docs commits when the owner agrees (push = production redeploy)
 
 ---
 
